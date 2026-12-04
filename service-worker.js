@@ -1,7 +1,7 @@
 // service-worker.js — rende l'Accademia disponibile offline.
 // FILE GENERATO da tools/build.py: modifica tools/sw-template.js, non questo file.
 
-const VERSION = "1.0.0-572980c188";
+const VERSION = "1.0.0-e7396eb81c";
 const CACHE = `accademia-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -48,6 +48,9 @@ const PRECACHE = [
   "./lessons/career/l00-metodo.md",
   "./lessons/career/l19-ruoli-ingresso-it.md",
   "./lessons/career/l21-lavorare-in-helpdesk.md",
+  "./lessons/career/l36-cv-portfolio-github.md",
+  "./lessons/career/l37-trovare-opportunita.md",
+  "./lessons/career/l38-colloqui-tecnici.md",
   "./lessons/hardware/l14-dentro-il-computer.md",
   "./lessons/hardware/l22-scheda-madre-uefi-alimentatore.md",
   "./lessons/hardware/l24-assemblaggio-diagnostica.md",
@@ -64,6 +67,8 @@ const PRECACHE = [
   "./lessons/programming/l27-python-stringhe-strutture-dati.md",
   "./lessons/programming/l28-python-file-errori.md",
   "./lessons/programming/l29-git-github.md",
+  "./lessons/programming/l34-python-allenamento.md",
+  "./lessons/programming/l35-database-sql.md",
   "./lessons/security/l20-cia-phishing.md",
   "./lessons/windows-linux/l01-laboratorio-vm.md",
   "./lessons/windows-linux/l02-terminale.md",
@@ -76,6 +81,9 @@ const PRECACHE = [
   "./lessons/windows-linux/l23-driver-gestione-dispositivi.md",
   "./lessons/windows-linux/l25-permessi-ntfs-condivisioni.md",
   "./lessons/windows-linux/l30-assistenza-remota-server-backup.md",
+  "./lessons/windows-linux/l31-windows-server.md",
+  "./lessons/windows-linux/l32-active-directory.md",
+  "./lessons/windows-linux/l33-microsoft-365-entra-id.md",
   "./assets/icons/favicon.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",

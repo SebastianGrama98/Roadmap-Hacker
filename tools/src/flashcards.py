@@ -351,3 +351,83 @@ _CARDS_3 = {
 
 for _lid, _cards in _CARDS_3.items():
     FLASHCARDS[_lid] = [dict(id=f"{_lid}-{i + 1:02d}", q=q, a=a) for i, (q, a) in enumerate(_cards)]
+
+_CARDS_4 = {
+    "l31": [
+        ("Server Core o Esperienza desktop?", "Core: leggero e più sicuro, si amministra a distanza. Desktop: con interfaccia, comodo per imparare."),
+        ("Prime cose su un nuovo server?", "Nome, IP fisso, ora, aggiornamenti; poi i ruoli."),
+        ("Installare un ruolo da PowerShell?", "`Install-WindowsFeature nome -IncludeManagementTools`."),
+        ("Ruolo o funzionalità?", "Ruolo = servizio principale (DNS, DHCP, AD DS); funzionalità = componente di supporto."),
+        ("Windows Server per il laboratorio?", "La valutazione gratuita a tempo dell'Evaluation Center di Microsoft."),
+        ("Buone pratiche sui server?", "Pochi ruoli, niente posta e navigazione, backup prima delle modifiche, documentazione."),
+        ("Amministrare a distanza?", "Desktop remoto, PowerShell remoto, Windows Admin Center: dalla rete interna o in VPN."),
+    ],
+    "l32": [
+        ("Dominio e controller di dominio?", "Gestione centralizzata; il server che ospita AD e fa da DNS."),
+        ("Cos'è una OU?", "Un contenitore per ordinare oggetti e applicare criteri e deleghe."),
+        ("AGDLP?", "Account → gruppi Globali → gruppi Domain Local → Permessi."),
+        ("Sbloccare un account?", "Proprietà → Account → Sblocca account, o `Unlock-ADAccount`."),
+        ("Evento di blocco dell'account?", "4740 nel registro Sicurezza del DC."),
+        ("Requisiti per unire un PC al dominio?", "Windows Pro o superiore; DNS = controller di dominio."),
+        ("gpupdate /force e gpresult /r?", "Applica subito i criteri; mostra quelli applicati."),
+        ("Account amministrativi?", "Pochi Domain Admins, account separati per amministrare."),
+    ],
+    "l33": [
+        ("Servizi principali di Microsoft 365?", "Exchange Online, OneDrive, SharePoint, Teams, app di Office."),
+        ("Entra ID?", "L'identità nel cloud di Microsoft (ex Azure AD)."),
+        ("Identità ibrida?", "AD sincronizzato con Entra ID: una sola identità per rete e cloud."),
+        ("La misura più efficace contro il furto degli account?", "L'autenticazione a più fattori."),
+        ("Stanchezza da MFA?", "Richieste ripetute sperando in un'approvazione: mai approvare ciò che non hai avviato."),
+        ("Uscita di un utente in M365?", "Blocco accesso, revoca sessioni, password, posta, file, licenza."),
+        ("Posta che non arriva?", "Tracciamento dei messaggi, quarantena, regole della casella."),
+        ("Accesso sospetto?", "Registri di accesso di Entra; trattarlo come compromissione finché non è chiarito."),
+    ],
+    "l34": [
+        ("Il metodo per un esercizio?", "Esempi con risultato atteso, piano, funzione, assert, rilettura."),
+        ("divmod(a, b)?", "Quoziente e resto insieme."),
+        ("any() e all()?", "Vero se almeno una / tutte le condizioni sono vere."),
+        ("Da esadecimale a decimale?", "`int(\"1A\", 16)` = 26."),
+        ("ord() e chr()?", "Carattere → numero e numero → carattere."),
+        ("Il modulo per le reti in Python?", "`ipaddress`: ip_interface, ip_network, subnets, is_private."),
+        ("Bloccato da 20 minuti?", "Un suggerimento, poi riprova; la soluzione si riscrive il giorno dopo."),
+    ],
+    "l35": [
+        ("Chiave primaria e chiave esterna?", "Identifica la riga; collega a un'altra tabella."),
+        ("Struttura di SELECT?", "SELECT colonne FROM tabella WHERE condizione ORDER BY colonna LIMIT n."),
+        ("% in LIKE?", "Qualsiasi sequenza di caratteri."),
+        ("JOIN e LEFT JOIN?", "Unisce le righe collegate; LEFT tiene anche quelle senza corrispondenza."),
+        ("GROUP BY e HAVING?", "Raggruppa; filtra i gruppi."),
+        ("Regola per UPDATE e DELETE?", "Mai senza WHERE; prima prova con SELECT."),
+        ("SQL injection?", "Input incollato nella query che ne cambia il significato."),
+        ("Come si evita in Python?", "Con il segnaposto: `execute(\"... WHERE nome = ?\", (nome,))`."),
+    ],
+    "l36": [
+        ("Lunghezza del CV junior?", "Una pagina, al massimo due."),
+        ("Lo schema di ogni punto del CV?", "Verbo d'azione + cosa + come + risultato."),
+        ("Quanti progetti in evidenza?", "Tre, curati: rete, sistemi, automazione."),
+        ("Sezioni del README da portfolio?", "Obiettivo, schema, cosa ho fatto, problemi e soluzioni, cosa ho imparato."),
+        ("README del profilo GitHub?", "Un repository con lo stesso nome del tuo utente."),
+        ("Cosa mai nei repository?", "Password, chiavi, dati di clienti o della tua azienda."),
+        ("Errori che fanno scartare?", "Refusi, competenze senza prove, livelli gonfiati, CV identico per tutti, link rotti."),
+    ],
+    "l37": [
+        ("Canali per un lavoro IT junior?", "Portali, LinkedIn, agenzie, aziende di assistenza IT, IT interni, centro per l'impiego, contatti."),
+        ("RAL?", "Retribuzione annua lorda."),
+        ("Segnali d'allarme in un annuncio?", "Pagare per essere selezionati, promesse di guadagni straordinari, descrizioni vaghe."),
+        ("L1 e L2?", "Primo e secondo livello di supporto."),
+        ("La lista delle aziende?", "30 aziende con tipo, contatto e motivo; candidature spontanee mirate."),
+        ("Piano per una competenza mancante?", "Cosa, come, quando, prova."),
+        ("Registro delle candidature?", "Data, azienda, ruolo, canale, CV usato, stato, prossima azione."),
+    ],
+    "l38": [
+        ("Il metodo STAR?", "Situazione, Compito, Azione, Risultato."),
+        ("«Non lo so» ben fatto?", "Ammetti, collega a ciò che sai, spiega come lo scopriresti."),
+        ("Scenario tecnico al colloquio?", "Ragiona ad alta voce: ambito, prove in ordine, verifica, documentazione."),
+        ("Durata ideale di una risposta?", "Tra 1 e 2 minuti circa."),
+        ("Domande da fare all'azienda?", "Organizzazione del supporto, strumenti, affiancamento, formazione."),
+        ("Dopo il colloquio?", "Annotare domande e risposte, ringraziare, chiedere un riscontro se l'esito è negativo."),
+    ],
+}
+
+for _lid, _cards in _CARDS_4.items():
+    FLASHCARDS[_lid] = [dict(id=f"{_lid}-{i + 1:02d}", q=q, a=a) for i, (q, a) in enumerate(_cards)]
