@@ -10,9 +10,9 @@ La tua piattaforma di studio personale da dicembre 2026 al diploma di giugno 202
 - **Home**: la prossima attività, il programma del weekend, i ripassi del giorno, il tempo di studio.
 - **Calendario**: 135 weekend dal 5 dicembre 2026 al 30 giugno 2029. Di questi, 116 sono di studio e 19 di recupero. I primi 12 weekend sono dettagliati attività per attività. Quello che salti scivola avanti da solo, e puoi segnare un weekend come riposo o spostare una singola attività.
 - **Roadmap**: 219 argomenti in 12 categorie (dalla A alla L), divisi in 7 fasi. Ogni argomento ha livello da 0 a 4, prerequisiti, tempo ideale e minimo, obiettivo, verifica e risorse. C'è anche il bilancio delle ore fase per fase.
-- **12 lezioni complete** per la fase iniziale: metodo di studio, laboratorio con VM e Ubuntu, terminale Linux, reti e modello OSI, indirizzi IP e subnetting, file e pipe, DHCP/DNS e diagnosi dei guasti, Python (basi), utenti e permessi Linux, TCP/UDP/HTTP, Windows da amministratore con PowerShell, Python (condizioni e cicli).
-- **Esercizi e verifiche**: 16 verifiche con 170 domande in tutto. Ognuna si può fare in modalità allenamento, senza aiuti o a tempo. Ci sono anche esercizi con suggerimenti progressivi, e la soluzione si apre solo dopo un tentativo.
-- **Ripasso** a ripetizione dilazionata: 111 schede, più quelle che crei tu.
+- **21 lezioni complete**, che coprono tutta la Fase 1 e l'inizio della Fase 2: metodo di studio, laboratorio con VM e Ubuntu, terminale Linux, reti e modello OSI, indirizzi IP e subnetting, file e pipe, DHCP/DNS e diagnosi dei guasti, Python (basi, condizioni e cicli, liste), utenti e permessi Linux, TCP/UDP/HTTP, Windows da amministratore, switch e router in Packet Tracer, installazione e file system di Windows, hardware (Von Neumann, CPU, memoria, dischi), processi Linux e SSH, Wireshark e casi da helpdesk, script PowerShell, ruoli d'ingresso in IT, triade CIA e phishing.
+- **Esercizi e verifiche**: 25 verifiche con 238 domande in tutto. Ognuna si può fare in modalità allenamento, senza aiuti o a tempo. Ci sono anche esercizi con suggerimenti progressivi, e la soluzione si apre solo dopo un tentativo.
+- **Ripasso** a ripetizione dilazionata: 186 schede, più quelle che crei tu.
 - **Appunti e dubbi**, **Segnalibri** (lezioni intere o singole sezioni), **Ricerca** in tutto il contenuto.
 - **Progetti e portfolio**: 23 progetti guidati, più i tuoi, con immagini e link.
 - **Glossario** italiano e inglese (111 termini), **Risorse** esterne verificate (49), **Statistiche** che distinguono lezioni completate e argomenti davvero padroneggiati.
@@ -170,7 +170,7 @@ La verifica della lezione va in `tools/src/quizzes.py` e le schede di ripasso in
 
 ## Limiti onesti della versione 1
 
-- Le 12 lezioni complete coprono i primi 12 weekend, fino al 20–21 febbraio 2027. Gli altri argomenti hanno già obiettivo, tempi, verifica e risorse verificate, e le lezioni interne arriveranno in moduli successivi.
+- Le 21 lezioni complete coprono tutta la Fase 1 (fino al 31 maggio 2027) e l'inizio della Fase 2. Gli altri argomenti hanno già obiettivo, tempi, verifica e risorse verificate, e le lezioni interne arriveranno in blocchi successivi.
 - I tempi sono stime: se un argomento ti richiede più tempo, il calendario si adatta e lo vedi nel ritardo sul piano.
 - Fino a giugno 2029 hai circa 609 ore, comprese verifiche e ripassi. Bastano per fondamenta solide e una buona specializzazione, ma non per diventare esperto in tutte e nove le aree. I livelli avanzati delle aree che non scegli sono nella fase «Dopo il diploma».
 - L'app non promette stipendi né assunzioni. Le lezioni di carriera insegnano a leggere il mercato con fonti e date di riferimento.

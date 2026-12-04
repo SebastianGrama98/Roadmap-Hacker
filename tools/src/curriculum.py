@@ -461,8 +461,8 @@ TOPICS = _topics
 # Ordine di studio del sabato, fase per fase (gli argomenti già coperti da lezioni complete sono esclusi automaticamente).
 STUDY_ORDER = {
     "f0": [],
-    "f1": ["A01", "A02", "B16", "B24", "C01", "C02", "A03", "A04", "C23", "B25", "C32", "D06", "A07", "B23", "C26", "L01", "VERIFY-f1"],
-    "f2": ["F01", "F04", "L02", "A05", "A06", "A09", "A11", "A12", "A13", "A14", "C07", "C08", "C04", "D07", "D08", "D10", "D09", "D11", "D13",
+    "f1": ["L:l12", "L:l13", "L:l14", "L:l15", "L:l16", "L:l17", "L:l18", "L:l19", "VERIFY-f1"],
+    "f2": ["L:l20", "L02", "A05", "A06", "A09", "A11", "A12", "A13", "A14", "C07", "C08", "C04", "D07", "D08", "D10", "D09", "D11", "D13",
            "D14", "C12", "I01", "I05", "C13", "C14", "C15", "D15", "D19", "E07", "L03", "L04", "L05", "L06", "L07", "L08", "L09", "VERIFY-f2"],
     "f3": ["C06", "C24", "C29", "C30", "C31", "C27", "D20", "D17", "F02", "F03", "F05", "F06", "F07", "B15", "B17", "B18", "F08", "B19", "B20", "B21", "I03", "I04", "I08", "I10", "VERIFY-f3"],
     "f4": ["F24", "F12", "F13", "F09", "F10", "F11", "F14", "F15", "D18", "E01", "E02", "E03", "E06", "E04", "E05", "E08", "E09", "E10", "E13", "E15", "E18", "D12",
@@ -492,7 +492,7 @@ VERIFY = {
 
 # Pratica e progetti della domenica (60 minuti), fase per fase
 PRACTICE_ORDER = {
-    "f1": ["P02", "PR-bandit", "P03", "P04", "P05"],
+    "f1": ["P02", "P03", "PR-bandit", "P04", "P05"],
     "f2": ["P01", "P06", "P07", "P08"],
     "f3": ["P09", "P10", "P11"],
     "f4": ["P12", "P13", "P14", "P15"],
@@ -508,7 +508,7 @@ PRACTICE_ORDER = {
 }
 
 PRACTICE = {
-    "PR-bandit": dict(title="Pratica: Bandit livelli 12–20", hours=2, ref="topic:C28", detail="Un livello alla volta, con appunti. Obiettivo della Fase 1: livello 20."),
+    "PR-bandit": dict(title="Pratica: Bandit livelli 12–20", hours=2, ref="lesson:l15", at="bandit-livelli-12-20", detail="Un livello alla volta, con appunti. Obiettivo della Fase 1: livello 20."),
     "PR-labs": dict(title="Pratica: laboratori TryHackMe e Hack The Box", hours=12, ref="topic:F22", detail="Una macchina o una stanza alla volta, con writeup nei tuoi appunti."),
     "PR-netlab": dict(title="Pratica: laboratori di rete in Packet Tracer", hours=4, ref="topic:B21", detail="Scenari di routing e VLAN per la certificazione."),
 }

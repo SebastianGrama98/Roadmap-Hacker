@@ -421,6 +421,29 @@ def main():
             ph = tid.split("-")[1]
             v = C.VERIFY[ph]
             return [item(f"verify-{ph}", v["type"], v["title"], 60, phase, v.get("ref"), None, v["detail"], v.get("url"))]
+        if tid.startswith("L:"):
+            # una lezione interna al posto dei suoi argomenti: lezione (60 min) + esercizi e laboratorio
+            l = lesson_by_id.get(tid[2:])
+            if not l:
+                err(f"Ordine di studio: lezione inesistente {tid}")
+                return []
+            for x in l["topics"]:
+                if topic_by_id[x]["phase"] != phase:
+                    err(f"{l['id']}: l'argomento {x} è in {topic_by_id[x]['phase']}, la lezione è pianificata in {phase}")
+            total = max(60, int(round(sum(topic_by_id[x]["hours"]["ideal"] for x in l["topics"]) * 60)))
+            heads = {h["id"] for h in l["headings"]}
+            for a in ("laboratorio", "esercizi-autonomi"):
+                if a not in heads:
+                    err(f"{l['id']}: manca la sezione {a}")
+            out = [item(f"L-{l['id']}-lez", "lesson", f"Lezione {l['order']} · {l['title']}", 60, phase, f"lesson:{l['id']}",
+                        detail="Leggi la lezione e fai gli esercizi guidati.")]
+            rest = chunk(total - 60, 90) if total > 60 else []
+            for k, m in enumerate(rest):
+                at = "laboratorio" if k == len(rest) - 1 else "esercizi-autonomi"
+                ttl = "Laboratorio" if at == "laboratorio" else "Esercizi autonomi"
+                out.append(item(f"L-{l['id']}-lab{k + 1}", "lab", f"{ttl} · Lezione {l['order']}", m, phase, f"lesson:{l['id']}", at=at,
+                                detail="Esercizi autonomi e laboratorio pratico."))
+            return out
         t = topic_by_id.get(tid)
         if not t:
             err(f"Ordine di studio: argomento inesistente {tid}")
@@ -445,7 +468,7 @@ def main():
         if pid in C.PRACTICE:
             p = C.PRACTICE[pid]
             sizes = [60] * int(round(p["hours"]))
-            return [item(f"{pid}-{k + 1}", "practice", p["title"] + (f" ({k + 1} di {len(sizes)})" if len(sizes) > 1 else ""), m, phase, p["ref"], detail=p["detail"]) for k, m in enumerate(sizes)]
+            return [item(f"{pid}-{k + 1}", "practice", p["title"] + (f" ({k + 1} di {len(sizes)})" if len(sizes) > 1 else ""), m, phase, p["ref"], p.get("at"), detail=p["detail"]) for k, m in enumerate(sizes)]
         err(f"Pratica inesistente: {pid}")
         return []
 
