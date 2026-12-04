@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Accademia Informatica</title>
+  <meta name="description" content="Accademia informatica personale: percorso di studio 2026–2029 con lezioni, esercizi, ripasso e progetti.">
+  <meta name="theme-color" content="#14161a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    /* Applica subito tema e dimensione del testo, per evitare lampeggi all'avvio */
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('acc.settings') || '{}');
+        var t = s.theme || 'dark';
+        if (t === 'auto') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+        if (s.fontScale) document.documentElement.style.setProperty('--font-scale', s.fontScale);
+      } catch (e) { /* impostazioni non leggibili: si usano quelle predefinite */ }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+  <div class="read-progress" id="read-progress" aria-hidden="true"><span></span></div>
+
+  <div class="app">
+    <aside class="sidebar" aria-label="Navigazione principale">
+      <a class="brand" href="#/">
+        <img src="assets/icons/favicon.svg" alt="" width="28" height="28">
+        <span><strong>Accademia</strong><small>Informatica · 2026–2029</small></span>
+      </a>
+      <nav class="side-nav" id="side-nav"></nav>
+      <div class="side-foot" id="side-foot"></div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="btn-menu" aria-label="Apri il menu"></button>
+        <h1 class="topbar-title" id="page-title">Accademia</h1>
+        <div class="topbar-actions">
+          <button class="timer-chip" id="timer-chip" hidden></button>
+          <a class="icon-btn" href="#/search" id="btn-search" aria-label="Cerca"></a>
+          <button class="icon-btn" id="btn-theme" aria-label="Cambia tema"></button>
+        </div>
+      </header>
+      <div class="banner-root" id="banner-root"></div>
+      <main id="main" tabindex="-1"></main>
+    </div>
+
+    <nav class="bottombar" id="bottombar" aria-label="Navigazione rapida"></nav>
+  </div>
+
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+  <div class="sheet" id="menu-sheet" hidden role="dialog" aria-label="Menu"></div>
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">Per usare l'Accademia serve JavaScript attivo nel browser.</p>
+  </noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

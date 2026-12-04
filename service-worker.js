@@ -1,0 +1,121 @@
+// service-worker.js — rende l'Accademia disponibile offline.
+// FILE GENERATO da tools/build.py: modifica tools/sw-template.js, non questo file.
+
+const VERSION = "1.0.0-15fd19214b";
+const CACHE = `accademia-${VERSION}`;
+const PRECACHE = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./css/app.css",
+  "./js/app.js",
+  "./js/backup.js",
+  "./js/components/items.js",
+  "./js/components/quiz.js",
+  "./js/content.js",
+  "./js/db.js",
+  "./js/markdown.js",
+  "./js/progress.js",
+  "./js/schedule.js",
+  "./js/settings.js",
+  "./js/srs.js",
+  "./js/ui.js",
+  "./js/views/bookmarks.js",
+  "./js/views/calendar.js",
+  "./js/views/dashboard.js",
+  "./js/views/glossary.js",
+  "./js/views/guide.js",
+  "./js/views/lesson.js",
+  "./js/views/notes.js",
+  "./js/views/projects.js",
+  "./js/views/quiz.js",
+  "./js/views/resources.js",
+  "./js/views/review.js",
+  "./js/views/roadmap.js",
+  "./js/views/search.js",
+  "./js/views/settings.js",
+  "./js/views/stats.js",
+  "./js/views/topic.js",
+  "./data/curriculum.json",
+  "./data/flashcards.json",
+  "./data/glossary.json",
+  "./data/lessons.json",
+  "./data/projects.json",
+  "./data/quizzes.json",
+  "./data/resources.json",
+  "./data/schedule.json",
+  "./data/search-index.json",
+  "./lessons/career/l00-metodo.md",
+  "./lessons/networks/l03-reti-osi.md",
+  "./lessons/networks/l04-indirizzi-ip.md",
+  "./lessons/networks/l06-dhcp-dns-diagnosi.md",
+  "./lessons/networks/l09-tcp-udp-http.md",
+  "./lessons/programming/l07-python-basi.md",
+  "./lessons/programming/l11-python-condizioni-cicli.md",
+  "./lessons/windows-linux/l01-laboratorio-vm.md",
+  "./lessons/windows-linux/l02-terminale.md",
+  "./lessons/windows-linux/l05-file-testo-pipe.md",
+  "./lessons/windows-linux/l08-utenti-permessi.md",
+  "./lessons/windows-linux/l10-windows-admin.md",
+  "./assets/icons/favicon.svg",
+  "./assets/icons/icon-192.png",
+  "./assets/icons/icon-512.png",
+  "./assets/icons/maskable-512.png"
+];
+
+// Alcuni hosting (Cloudflare Pages, Netlify) reindirizzano /index.html verso /. Una risposta
+// arrivata dopo un reindirizzamento non si può usare per aprire una pagina: ne salviamo una copia pulita.
+async function clean(res) {
+  if (!res.redirected) return res;
+  const body = await res.blob();
+  return new Response(body, { status: res.status, statusText: res.statusText, headers: res.headers });
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => Promise.all(PRECACHE.map(async (url) => {
+    // cache: 'reload' scavalca la cache HTTP del browser, così un aggiornamento non salva file vecchi
+    const res = await fetch(url, { cache: 'reload' });
+    if (!res.ok) throw new Error(`File non disponibile: ${url} (${res.status})`);
+    await cache.put(url, await clean(res));
+  }))));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('accademia-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      caches.match('./index.html')
+        .then((cached) => cached || caches.match('./'))
+        .then((cached) => cached || fetch(req).then(clean))
+        .catch(() => caches.match('./index.html')),
+    );
+    return;
+  }
+  event.respondWith(
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        if (res.ok && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
+        return res;
+      });
+    }),
+  );
+});
