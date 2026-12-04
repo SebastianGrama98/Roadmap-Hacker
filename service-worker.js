@@ -1,7 +1,7 @@
 // service-worker.js — rende l'Accademia disponibile offline.
 // FILE GENERATO da tools/build.py: modifica tools/sw-template.js, non questo file.
 
-const VERSION = "1.0.0-8cb227c66f";
+const VERSION = "1.0.0-572980c188";
 const CACHE = `accademia-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -47,7 +47,10 @@ const PRECACHE = [
   "./data/search-index.json",
   "./lessons/career/l00-metodo.md",
   "./lessons/career/l19-ruoli-ingresso-it.md",
+  "./lessons/career/l21-lavorare-in-helpdesk.md",
   "./lessons/hardware/l14-dentro-il-computer.md",
+  "./lessons/hardware/l22-scheda-madre-uefi-alimentatore.md",
+  "./lessons/hardware/l24-assemblaggio-diagnostica.md",
   "./lessons/networks/l03-reti-osi.md",
   "./lessons/networks/l04-indirizzi-ip.md",
   "./lessons/networks/l06-dhcp-dns-diagnosi.md",
@@ -57,6 +60,10 @@ const PRECACHE = [
   "./lessons/programming/l07-python-basi.md",
   "./lessons/programming/l11-python-condizioni-cicli.md",
   "./lessons/programming/l18-python-liste.md",
+  "./lessons/programming/l26-python-funzioni-debugging.md",
+  "./lessons/programming/l27-python-stringhe-strutture-dati.md",
+  "./lessons/programming/l28-python-file-errori.md",
+  "./lessons/programming/l29-git-github.md",
   "./lessons/security/l20-cia-phishing.md",
   "./lessons/windows-linux/l01-laboratorio-vm.md",
   "./lessons/windows-linux/l02-terminale.md",
@@ -66,6 +73,9 @@ const PRECACHE = [
   "./lessons/windows-linux/l13-windows-installazione-file-system.md",
   "./lessons/windows-linux/l15-processi-ssh.md",
   "./lessons/windows-linux/l17-powershell-script.md",
+  "./lessons/windows-linux/l23-driver-gestione-dispositivi.md",
+  "./lessons/windows-linux/l25-permessi-ntfs-condivisioni.md",
+  "./lessons/windows-linux/l30-assistenza-remota-server-backup.md",
   "./assets/icons/favicon.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
