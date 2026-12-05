@@ -1703,3 +1703,109 @@ QUIZZES.append(Q("l66", "Verifica · Lezione 66: Git nei progetti", "lezione", l
     mc("Perché proteggere il ramo main?", ["Per risparmiare spazio", "Perché ogni modifica passi da una pull request", "Per renderlo privato", "Per velocità"], 1,
        "Anche da soli rende la storia leggibile."),
 ]))
+
+# ------------------------------------------------------------------ blocco 6c (Fase 4: programmazione, embedded, hardware)
+QUIZZES.append(Q("l67", "Verifica · Lezione 67: programmazione a oggetti", "lezione", lesson="l67", questions=[
+    mc("Cos'è un oggetto rispetto a una classe?", ["La stessa cosa", "Un'istanza concreta costruita dal modello", "Un metodo", "Un modulo"], 1,
+       "La classe è il modello."),
+    mc("A cosa serve `__init__`?", ["A stampare l'oggetto", "A preparare gli attributi quando l'oggetto viene creato", "A cancellare l'oggetto", "A confrontare"], 1,
+       "È il costruttore."),
+    mc("Cosa indica un attributo che inizia con il trattino basso, come `_saldo`?", ["È privato e inaccessibile", "Per convenzione è interno alla classe", "È una costante", "È un errore"], 1,
+       "Python non lo impedisce, ma è un patto tra chi scrive il codice."),
+    mc("Ufficio e Dispositivo: ereditarietà o composizione?", ["Ereditarietà", "Composizione: un ufficio ha dei dispositivi", "Nessuna delle due", "Entrambe"], 1,
+       "Ereditarietà solo per «è un»."),
+    mc("Perché in una dataclass si usa `field(default_factory=list)`?", ["Per velocità", "Per creare una lista nuova per ogni oggetto", "Per rendere la lista immutabile", "Non serve"], 1,
+       "Un [] predefinito sarebbe condiviso, e le dataclass lo rifiutano."),
+    mc("Il polimorfismo permette di…", ["avere più costruttori", "chiamare lo stesso metodo su oggetti diversi, ognuno con il suo comportamento", "copiare oggetti", "cifrare i dati"], 1,
+       "Come da_sostituire per PC e stampanti."),
+    txt("Quale funzione chiama il metodo della classe madre?", ["super()", "super"], "Per esempio super().__init__(…)."),
+]))
+
+QUIZZES.append(Q("l68", "Verifica · Lezione 68: C e C++", "lezione", lesson="l68", questions=[
+    mc("C e C++ sono linguaggi…", ["interpretati", "compilati in codice macchina", "solo per il web", "senza tipi"], 1, "Con gcc e g++."),
+    mc("Quanto vale `7 / 2` tra interi in C?", ["3.5", "3", "4", "errore"], 1, "La parte decimale si perde."),
+    mc("Cosa contiene un puntatore?", ["Un valore qualsiasi", "Un indirizzo di memoria", "Una stringa", "Un file"], 1, "&x è l'indirizzo, *p il valore puntato."),
+    mc("Perché una funzione C che riceve un array riceve anche la sua lunghezza?", ["Per stile", "Perché l'array non sa quanto è lungo", "Per velocità", "È obbligatorio per legge"], 1,
+       "Nessuno controlla i limiti."),
+    mc("Cos'è un buffer overflow?", ["Un disco pieno", "Scrivere oltre la fine di uno spazio di memoria riservato", "Un errore di rete", "Una variabile non usata"], 1,
+       "Può permettere a un attaccante di eseguire codice."),
+    mc("Quale funzione evita di sforare lo spazio di una stringa?", ["strcpy", "snprintf con la dimensione dello spazio", "printf", "gets"], 1, "Tronca invece di sforare."),
+    mc("Quale opzione di gcc ferma il programma al primo accesso fuori dai limiti, nelle prove?", ["-O2", "-fsanitize=address", "-static", "-o"], 1, "AddressSanitizer indica anche la riga."),
+    mc("In C++, cosa conviene usare al posto degli array di char?", ["std::string", "int[]", "void*", "malloc"], 0, "Gestisce memoria e lunghezza da sola."),
+]))
+
+QUIZZES.append(Q("l69", "Verifica · Lezione 69: elettronica digitale e microcontrollori", "lezione", lesson="l69", questions=[
+    mc("A quale tensione lavora la logica di un ESP32?", ["24 V", "12 V", "5 V", "3,3 V"], 3, "Non tollera 5 V sui piedini."),
+    mc("Due contatti in serie in ladder corrispondono a…", ["OR", "AND", "XOR", "NOT"], 1, "In parallelo è OR."),
+    mc("Perché un ingresso non va lasciato flottante?", ["Consuma troppo", "Capta disturbi e legge valori a caso", "Si brucia", "Diventa un'uscita"], 1,
+       "Serve un pull-up o un pull-down."),
+    mc("Resistenza per un LED da 2 V a 10 mA su 5 V?", ["100 Ω", "300 Ω, quindi 330 Ω commerciale", "1 kΩ", "33 Ω"], 1, "(5 − 2) ÷ 0,010."),
+    mc("Secondo la scheda tecnica ufficiale, quanta corrente reggono i piedini della UNO R4 Minima?", ["40 mA", "20 mA", "fino a 8 mA", "1 A"], 2,
+       "Sulla UNO R3 il valore indicato è 20 mA."),
+    mc("Un ADC a 10 bit con riferimento 5 V legge 2,5 V come circa…", ["255", "512", "1023", "4095"], 1, "2,5 ÷ 5 × 1023."),
+    mc("Un microcontrollore può sostituire un PLC per le funzioni di sicurezza di una macchina?", ["Sì, se il codice è buono", "No: servono componenti certificati",
+                                                                                                    "Sì, con un relè", "Solo a 24 V"], 1,
+       "Le schede servono per imparare, prototipare e monitorare."),
+]))
+
+QUIZZES.append(Q("l70", "Verifica · Lezione 70: Arduino", "lezione", lesson="l70", questions=[
+    mc("Quante volte viene eseguita `setup()`?", ["Una volta all'avvio", "Sempre", "Mai", "Ogni secondo"], 0, "loop() invece gira all'infinito."),
+    mc("Con `INPUT_PULLUP` e pulsante verso GND, premuto si legge…", ["HIGH", "LOW", "1023", "un valore casuale"], 1, "La logica è invertita."),
+    mc("Nel monitor seriale compaiono caratteri strani. Causa probabile?", ["Cavo rotto", "Velocità diversa da Serial.begin", "Scheda guasta", "Manca la libreria"], 1,
+       "Imposta la stessa velocità, per esempio 115200."),
+    mc("Perché si usa l'antirimbalzo con i pulsanti?", ["Per risparmiare energia", "Perché il contatto rimbalza e verrebbe contato più volte", "Per la sicurezza elettrica", "Non serve"], 1,
+       "Si accetta il nuovo stato solo se stabile per alcuni ms."),
+    mc("Cosa fa `delay(1000)`?", ["Programma un'azione tra un secondo", "Ferma tutto il programma per un secondo", "Misura un secondo", "Riavvia la scheda"], 1,
+       "Per fare più cose insieme si usa millis()."),
+    txt("Quale funzione restituisce i millisecondi trascorsi dall'accensione?", ["millis()", "millis"], "Si confronta con adesso - ultimo >= intervallo."),
+    mc("Quale forma di confronto con millis() funziona anche quando il contatore riparte da zero?", ["adesso > ultimo + intervallo", "adesso - ultimo >= intervallo",
+                                                                                                    "adesso == intervallo", "millis() % intervallo == 0"], 1,
+       "Con variabili unsigned long."),
+]))
+
+QUIZZES.append(Q("l71", "Verifica · Lezione 71: sensori, attuatori e PWM", "lezione", lesson="l71", questions=[
+    mc("Cosa restituisce la libreria DHT quando la lettura fallisce?", ["0", "NaN", "-1", "999"], 1, "Si scarta con isnan()."),
+    mc("Con `analogWrite(pin, 64)` il duty cycle è circa…", ["10 %", "25 %", "50 %", "64 %"], 1, "64 ÷ 255."),
+    mc("A cosa serve l'isteresi in un termostato?", ["A misurare meglio", "A evitare accensioni e spegnimenti continui intorno alla soglia", "A risparmiare memoria", "A calibrare"], 1,
+       "Accende a 26, spegne a 25."),
+    mc("Come si comanda un relè da un microcontrollore?", ["Direttamente dal piedino", "Con un modulo relè che ha transistor e diodo di ricircolo", "Con un potenziometro", "Con il PWM"], 1,
+       "Il piedino dà solo il comando."),
+    mc("Un servo fa riavviare la scheda a ogni movimento. Soluzione?", ["Cambiare libreria", "Alimentazione separata con massa in comune", "Più delay", "Un LED in serie"], 1,
+       "I picchi di corrente fanno calare la tensione."),
+    mc("Quale stato imposta il termostato all'avvio, prima di leggere il sensore?", ["Acceso", "Spento, lo stato sicuro", "Casuale", "L'ultimo"], 1, "Lo stato sicuro si imposta subito."),
+    mc("Per gli esperimenti su breadboard quali carichi si usano?", ["230 V con un relè qualsiasi", "Carichi a bassa tensione: LED, ventole a 5 o 12 V", "Motori industriali", "Nessuno"], 1,
+       "La rete solo con componenti certificati e secondo le norme."),
+]))
+
+QUIZZES.append(Q("l72", "Verifica · Lezione 72: ESP32", "lezione", lesson="l72", questions=[
+    mc("Puoi collegare un segnale a 5 V direttamente a un ingresso dell'ESP32?", ["Sì", "No: serve un adattatore di livello o un partitore", "Solo sui piedini 34–39", "Solo con il Wi-Fi spento"], 1,
+       "La logica è a 3,3 V."),
+    mc("Perché un ingresso analogico smette di funzionare quando attivi il Wi-Fi?", ["Interferenza", "Appartiene all'ADC2, non disponibile con il Wi-Fi attivo", "Batteria scarica", "Bug del codice"], 1,
+       "Si usano i piedini dell'ADC1."),
+    mc("Su quale banda lavora il Wi-Fi dell'ESP32 classico?", ["2,4 GHz", "5 GHz", "6 GHz", "Tutte"], 0, "Non vede le reti solo a 5 GHz."),
+    mc("Dove stanno nome e password del Wi-Fi nel progetto?", ["Nello sketch pubblicato", "In un file segreti.h escluso dal repository", "Nel README", "Nel nome della rete"], 1,
+       "Nel repository va un file d'esempio con valori finti."),
+    mc("L'ESP32 riceve 401 dal server. Cosa significa?", ["Server spento", "Chiave mancante o errata", "Dati non validi", "Tutto bene"], 1,
+       "400 indicherebbe dati non validi."),
+    mc("Perché l'ora della lettura la mette il server?", ["Per risparmiare memoria", "L'ESP32 senza sincronizzazione non conosce l'ora reale", "È obbligatorio", "Per velocità"], 1,
+       "Il server ha l'orologio sincronizzato."),
+    mc("Come si riduce il consumo di un sensore ESP32 a batteria?", ["Con il deep sleep tra una misura e l'altra", "Aumentando il Wi-Fi", "Con più delay", "Con il PWM"], 0,
+       "Si sveglia, misura, invia, torna a dormire."),
+]))
+
+QUIZZES.append(Q("l73", "Verifica · Lezione 73: GPU, raffreddamento e compatibilità", "lezione", lesson="l73", questions=[
+    mc("Per i modelli di intelligenza artificiale in locale, quale caratteristica della GPU conta di più?", ["Il colore", "La quantità di VRAM", "Il numero di uscite video", "Il peso"], 1,
+       "Il modello deve stare nella memoria della GPU."),
+    mc("Cos'è il throttling termico?", ["Un virus", "Il processore che rallenta per non surriscaldarsi", "Un aggiornamento", "Un errore della RAM"], 1,
+       "Sintomo: lento dopo qualche minuto di carico."),
+    mc("Qual è la causa più comune di surriscaldamento?", ["Il sistema operativo", "La polvere su dissipatori e ventole", "Il monitor", "La tastiera"], 1,
+       "Poi pasta termica secca e flusso d'aria sbagliato."),
+    mc("DDR4 e DDR5 sono intercambiabili?", ["Sì", "No: tensioni, segnali e tacche diverse", "Solo nei portatili", "Solo con un adattatore"], 1,
+       "La scheda madre accetta un solo tipo."),
+    mc("Una CPU dello stesso socket non fa partire il PC. Cosa controlli per primo?", ["La tastiera", "La versione minima del BIOS nell'elenco delle CPU supportate", "Il monitor", "Il Wi-Fi"], 1,
+       "Spesso serve aggiornare il BIOS prima."),
+    mc("Qual è la fonte affidabile sulla compatibilità di CPU e RAM?", ["Un forum", "Il sito del produttore della scheda madre", "Un video", "Il venditore"], 1,
+       "Elenco CPU supportate e QVL."),
+    mc("Un flusso d'aria ordinato nel case…", ["entra dietro, esce davanti", "entra davanti e in basso, esce dietro e in alto", "va tutto verso l'alto", "non conta"], 1,
+       "L'aria calda sale."),
+]))

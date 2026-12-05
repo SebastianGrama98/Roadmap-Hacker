@@ -1,7 +1,7 @@
 // service-worker.js — rende l'Accademia disponibile offline.
 // FILE GENERATO da tools/build.py: modifica tools/sw-template.js, non questo file.
 
-const VERSION = "1.0.0-abafcaeed7";
+const VERSION = "1.0.0-d244ad0322";
 const CACHE = `accademia-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -57,9 +57,14 @@ const PRECACHE = [
   "./lessons/cybersecurity/l56-analisi-log-sicurezza.md",
   "./lessons/cybersecurity/l57-hardening-windows-linux.md",
   "./lessons/cybersecurity/l58-burp-owasp-top10.md",
+  "./lessons/embedded/l69-elettronica-digitale-microcontrollori.md",
+  "./lessons/embedded/l70-arduino-gpio-seriale.md",
+  "./lessons/embedded/l71-sensori-attuatori-pwm.md",
+  "./lessons/embedded/l72-esp32-wifi.md",
   "./lessons/hardware/l14-dentro-il-computer.md",
   "./lessons/hardware/l22-scheda-madre-uefi-alimentatore.md",
   "./lessons/hardware/l24-assemblaggio-diagnostica.md",
+  "./lessons/hardware/l73-gpu-raffreddamento-compatibilita.md",
   "./lessons/networks/l03-reti-osi.md",
   "./lessons/networks/l04-indirizzi-ip.md",
   "./lessons/networks/l06-dhcp-dns-diagnosi.md",
@@ -81,6 +86,8 @@ const PRECACHE = [
   "./lessons/programming/l43-bash-script.md",
   "./lessons/programming/l44-python-automazione.md",
   "./lessons/programming/l45-html-css.md",
+  "./lessons/programming/l67-programmazione-oggetti.md",
+  "./lessons/programming/l68-c-cpp.md",
   "./lessons/security/l20-cia-phishing.md",
   "./lessons/security/l39-minacce-malware-registro.md",
   "./lessons/security/l46-hash-crittografia-tls.md",

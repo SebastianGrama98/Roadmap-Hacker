@@ -186,4 +186,4 @@ Perché è l'unica riga cambiata in modo diverso in entrambi i rami: Git unisce 
 
 - Argomento: [Git nei progetti](#/topic/E13). Progetto: [P13 · Applicazione web con database](#/project/P13).
 - Prima: [Git e GitHub](#/lesson/l29), [CV e portfolio](#/lesson/l36), [autenticazione nelle applicazioni](#/lesson/l65).
-- Dopo: [programmazione orientata agli oggetti](#/topic/D12).
+- Dopo: [programmazione orientata agli oggetti](#/lesson/l67).

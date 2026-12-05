@@ -683,3 +683,62 @@ _CARDS_7 = {
 
 for _lid, _cards in _CARDS_7.items():
     FLASHCARDS[_lid] = [dict(id=f"{_lid}-{i + 1:02d}", q=q, a=a) for i, (q, a) in enumerate(_cards)]
+
+# ------------------------------------------------------------------ blocco 6c
+_CARDS_8 = {
+    "l67": [
+        ("Classe e oggetto?", "Il modello e l'istanza concreta."),
+        ("self?", "L'oggetto stesso: self.codice è il codice di quell'oggetto."),
+        ("Proteggere le regole?", "Metodi che controllano; _nome interno per convenzione; @property per la sola lettura."),
+        ("dataclass?", "Costruttore, repr ed eq automatici; field(default_factory=list); verifiche in __post_init__."),
+        ("Ereditarietà o composizione?", "«È un» → ereditarietà; «ha un» → composizione; nel dubbio composizione."),
+        ("Polimorfismo?", "Stesso metodo su oggetti diversi, ognuno con la sua regola."),
+    ],
+    "l68": [
+        ("Compilato o interpretato?", "C e C++ compilati (gcc, g++, con -Wall -Wextra); Python interpretato."),
+        ("printf?", "%d intero, %f decimale (%.2f), %s stringa, %c carattere."),
+        ("Puntatori?", "&x indirizzo, int *p puntatore, *p valore puntato."),
+        ("Array in C?", "Dimensione fissa, nessun controllo dei limiti: si passa anche la lunghezza."),
+        ("Buffer overflow: difese?", "snprintf con la dimensione, avvisi del compilatore, -fsanitize=address, linguaggi sicuri per la memoria."),
+        ("C++ in più?", "Classi, std::string, std::vector, std::cout."),
+    ],
+    "l69": [
+        ("Famiglie logiche?", "5 V (Arduino UNO), 3,3 V (ESP32, Raspberry Pi), 24 V PLC: mai mescolarle."),
+        ("Pull-up?", "Resistenza verso il positivo: a riposo 1, premuto (verso massa) 0."),
+        ("Resistenza di un LED?", "R = (Valim − VLED) ÷ I."),
+        ("Limiti dei piedini?", "Dalla scheda tecnica: UNO R3 20 mA; UNO R4 Minima fino a 8 mA."),
+        ("Lettura ADC?", "V ÷ Vref × (2^bit − 1); 10 bit 0–1023, 12 bit 0–4095."),
+        ("MCU o PLC?", "MCU per imparare e monitorare; sicurezza e impianti con PLC e componenti certificati."),
+    ],
+    "l70": [
+        ("Struttura di uno sketch?", "setup() una volta, loop() all'infinito."),
+        ("Funzioni GPIO?", "pinMode, digitalWrite, digitalRead, analogRead."),
+        ("Monitor seriale?", "Serial.begin(115200) e stessa velocità nell'IDE; print e println."),
+        ("Antirimbalzo?", "Accetta il nuovo stato solo se stabile per alcuni ms; agisci sul fronte."),
+        ("Più cose insieme?", "Niente delay: if (millis() - ultimo >= intervallo) { ultimo = millis(); … }."),
+    ],
+    "l71": [
+        ("Sensore DHT22?", "Libreria Adafruit; lettura non più di ogni 2 s circa; isnan per gli errori."),
+        ("Filtrare le letture?", "Media mobile, offset di calibrazione, scarto dei valori impossibili."),
+        ("PWM?", "analogWrite(pin, 0–255) sui piedini ~; duty cycle = effetto medio."),
+        ("Stadi di potenza?", "Modulo relè, transistor o driver con diodo di ricircolo; servo con alimentazione separata e massa comune."),
+        ("Termostato ben fatto?", "Isteresi, stato sicuro all'avvio, nessuna decisione su letture non valide, allarme se il sensore tace."),
+    ],
+    "l72": [
+        ("ESP32 in breve?", "3,3 V, ADC a 12 bit, Wi-Fi a 2,4 GHz, Bluetooth."),
+        ("Installare il supporto?", "URL espressif.github.io/arduino-esp32/package_esp32_index.json, pacchetto esp32 di Espressif."),
+        ("Piedini delicati?", "34–39 solo ingressi; piedini di avvio; ADC2 non disponibile con il Wi-Fi."),
+        ("Credenziali?", "In segreti.h escluso dal repository, con un file d'esempio."),
+        ("Inviare dati?", "HTTPClient: POST JSON con chiave nell'intestazione; il server valida e mette l'ora."),
+    ],
+    "l73": [
+        ("GPU integrata o dedicata?", "RAM condivisa e poco consumo; VRAM propria e potenza."),
+        ("GPU e AI?", "Conta la VRAM; ecosistema soprattutto NVIDIA CUDA, alternativa AMD ROCm."),
+        ("Throttling?", "Il processore rallenta vicino alla temperatura massima: si vede con HWiNFO."),
+        ("Cause di calore?", "Polvere, pasta termica secca, flusso d'aria sbagliato, ventole, ambiente."),
+        ("Compatibilità?", "Socket, chipset e BIOS; DDR4/DDR5; DIMM/SO-DIMM; dimensioni e alimentazione GPU; NVMe/SATA."),
+    ],
+}
+
+for _lid, _cards in _CARDS_8.items():
+    FLASHCARDS[_lid] = [dict(id=f"{_lid}-{i + 1:02d}", q=q, a=a) for i, (q, a) in enumerate(_cards)]
