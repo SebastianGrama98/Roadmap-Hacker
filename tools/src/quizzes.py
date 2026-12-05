@@ -1809,3 +1809,82 @@ QUIZZES.append(Q("l73", "Verifica · Lezione 73: GPU, raffreddamento e compatibi
     mc("Un flusso d'aria ordinato nel case…", ["entra dietro, esce davanti", "entra davanti e in basso, esce dietro e in alto", "va tutto verso l'alto", "non conta"], 1,
        "L'aria calda sale."),
 ]))
+
+# ------------------------------------------------------------------ blocco 6d (Fase 4: AI e carriera)
+QUIZZES.append(Q("l74", "Verifica · Lezione 74: la matematica che serve", "lezione", lesson="l74", questions=[
+    mc("Una fattura è di 488 € IVA inclusa al 22 %. L'imponibile è…", ["380,64 €", "400 €", "466 €", "395 €"], 1, "488 ÷ 1,22."),
+    mc("Un disco passa dal 40 % al 50 % di occupazione. Di quanto è cresciuto?", ["Del 10 %", "Di 10 punti percentuali, cioè del 25 %", "Del 50 %", "Di 10 GB"], 1,
+       "Punti percentuali e percentuale sono diversi."),
+    txt("Quanti bit servono per rappresentare 1024 valori diversi?", ["10"], "log2(1024) = 10."),
+    mc("Una connessione da 100 Mbit/s trasferisce al massimo circa…", ["100 MB al secondo", "12,5 MB al secondo", "1 GB al secondo", "800 MB al secondo"], 1, "Un byte = 8 bit."),
+    mc("Perché un disco «da 1 TB» appare in Windows come circa 931 GB?", ["È difettoso", "Il produttore usa unità decimali, Windows unità binarie", "Lo spazio è occupato dal sistema", "Per la formattazione"], 1,
+       "1 TB = 10^12 byte ≈ 931 GiB."),
+    mc("Tempi: 12, 15, 14, 13, 90 secondi. Quale valore rappresenta meglio il tempo tipico?", ["La media, 28,8", "La mediana, 14", "Il massimo, 90", "Il minimo, 12"], 1,
+       "La mediana resiste ai valori anomali."),
+    mc("Una crescita del 5 % al mese è…", ["lineare", "esponenziale", "costante", "logaritmica"], 1, "Moltiplica ogni volta per lo stesso fattore."),
+    mc("La somiglianza del coseno tra due vettori allineati vale…", ["0", "1", "-1", "dipende dalla lunghezza"], 1, "Conta solo la direzione."),
+]))
+
+QUIZZES.append(Q("l75", "Verifica · Lezione 75: machine learning e modelli linguistici", "lezione", lesson="l75", questions=[
+    mc("Nel machine learning, cosa si dà al computer?", ["Solo le regole", "Esempi con le risposte, da cui ricava un modello", "Solo le domande", "Un database vuoto"], 1,
+       "Dati + risposte → regole."),
+    mc("Prevedere quanti ticket arriveranno lunedì è un problema di…", ["classificazione", "regressione", "raggruppamento", "crittografia"], 1, "La risposta è un numero."),
+    mc("Un modello indovina il 100 % degli esempi di addestramento e il 60 % dei casi nuovi. È…", ["perfetto", "overfitting", "sottodimensionato", "normale"], 1,
+       "Ha imparato a memoria: si valuta sempre su dati di prova."),
+    mc("Come produce il testo un modello linguistico?", ["Copia da un archivio di fatti", "Prevede un pezzo alla volta il seguito più plausibile", "Cerca sempre su Internet", "Traduce dall'inglese"], 1,
+       "Per questo può inventare con sicurezza."),
+    mc("Cosa sono i token?", ["Password", "Pezzi di testo con cui il modello lavora, e con cui si misurano costi e contesto", "Monete digitali", "File"], 1,
+       "Spesso parti di parola."),
+    mc("A cosa servono gli embedding?", ["A cifrare", "A rappresentare il significato come vettori, per la ricerca semantica", "A comprimere immagini", "Ad accelerare la CPU"], 1,
+       "Testi simili hanno vettori vicini."),
+    multi("Quali sono limiti o rischi degli LLM?", ["Allucinazioni", "Conoscenza datata", "Invio dei dati al fornitore", "Impossibilità di scrivere testo"], [0, 1, 2],
+          "Verificare ciò che esce, controllare ciò che entra."),
+    mc("Cosa fai con un comando suggerito da un assistente AI?", ["Lo eseguo subito in produzione", "Lo verifico sulla documentazione e lo provo in un ambiente di test", "Lo ignoro sempre", "Lo chiedo di nuovo"], 1,
+       "I parametri possono essere inventati."),
+]))
+
+QUIZZES.append(Q("l76", "Verifica · Lezione 76: prompt engineering", "lezione", lesson="l76", questions=[
+    multi("Cosa contiene un buon prompt?", ["Compito preciso", "Criteri e formato della risposta", "Cosa fare se non sai", "Più parole possibili"], [0, 1, 2],
+          "E il contesto, ed esempi quando servono."),
+    mc("Perché mettere il testo da analizzare tra tag?", ["Per estetica", "Per separare istruzioni e dati e ridurre il rischio di prompt injection", "Per comprimerlo", "È obbligatorio"], 1,
+       "La difesa vera sta anche nei permessi e nei controlli."),
+    mc("Sei esempi tutti con priorità bassa: cosa rischi?", ["Niente", "Che il modello risponda bassa più del dovuto", "Che il prompt sia troppo corto", "Che costi meno"], 1,
+       "Gli esempi devono essere vari e rappresentativi."),
+    mc("Il programma riceve una risposta in JSON dal modello. Cosa fa?", ["La usa direttamente", "La valida: campi presenti e valori ammessi", "La stampa e basta", "La cancella"], 1,
+       "Il modello può sbagliare il formato."),
+    mc("Come si valuta un prompt?", ["A sensazione", "Su un insieme di casi di prova con le risposte attese, cambiando una cosa alla volta", "Chiedendo al modello se va bene", "Con un solo caso"], 1,
+       "E si versionano i prompt in Git."),
+    mc("Dove vanno di solito le istruzioni stabili quando si usa un'API?", ["Nel messaggio di sistema", "In ogni domanda", "In un file allegato", "Nel nome del modello"], 0,
+       "I dati che cambiano nel messaggio dell'utente."),
+]))
+
+QUIZZES.append(Q("l77", "Verifica · Lezione 77: API web e modelli AI da Python", "lezione", lesson="l77", questions=[
+    mc("Perché indicare sempre `timeout` in requests?", ["Per velocità", "Per non restare bloccati per sempre su una richiesta", "È obbligatorio", "Per i cookie"], 1,
+       "Senza, uno script può restare appeso."),
+    mc("Cosa indica una risposta 429?", ["Chiave sbagliata", "Troppe richieste: aspetta e riprova", "Server rotto", "Risorsa inesistente"], 1, "Con attese crescenti."),
+    mc("Dove sta la chiave API?", ["Nel codice", "In una variabile d'ambiente o in un .env escluso dal repository", "Nel README", "Nel nome del file"], 1,
+       "Se finisce in un commit va revocata subito."),
+    mc("Un modello linguistico ricorda la conversazione tra una chiamata e l'altra?", ["Sì, sempre", "No: il programma rimanda la cronologia", "Solo con il messaggio di sistema", "Solo se paghi"], 1,
+       "Per questo i token in ingresso crescono."),
+    mc("Dove si legge il numero di token usati nella risposta dell'SDK?", ["In content", "In usage", "In model", "Nelle intestazioni"], 1, "usage.input_tokens e usage.output_tokens."),
+    mc("Il chatbot riceve un errore con codice 401. Cosa controlli?", ["Il nome del modello", "La chiave API", "La rete", "La cronologia"], 1, "Con 404, spesso il nome del modello."),
+    mc("Da dove prendi il nome del modello e i prezzi?", ["Da un forum", "Dalla documentazione e dalla pagina dei prezzi ufficiali, annotando la data", "Dalla memoria", "Dal modello stesso"], 1,
+       "Cambiano nel tempo."),
+    mc("Perché `chiedi` riceve il client come parametro?", ["Per velocità", "Per poterlo sostituire con un client finto nelle prove", "È obbligatorio", "Per la sicurezza"], 1,
+       "Prove senza connessione e senza spesa."),
+]))
+
+QUIZZES.append(Q("l78", "Verifica · Lezione 78: scegliere la specializzazione", "lezione", lesson="l78", questions=[
+    mc("Qual è il percorso più frequente verso un ruolo specializzato?", ["Partire subito da senior", "Ruolo d'ingresso, competenze con progetti, esperienza sul campo", "Solo certificazioni", "Solo corsi online"], 1,
+       "L'esperienza rende credibili le competenze."),
+    multi("Quali criteri usi per scegliere?", ["Interesse", "Risultati", "Mercato vicino a te, con fonte e data", "Moda del momento"], [0, 1, 2],
+          "E la compatibilità con la tua vita."),
+    mc("Come si fa una ricerca di mercato affidabile?", ["Si legge un articolo generico", "Si contano e leggono annunci su più portali nella propria zona, con data, e si ripete", "Si chiede a un amico", "Si guarda un video"], 1,
+       "La tendenza conta più della singola cifra."),
+    mc("Un singolo annuncio con la retribuzione indicata è…", ["la media del mercato", "un singolo dato, da annotare con fonte e data", "un dato certo per tutti", "inutile"], 1,
+       "Non rappresenta il mercato."),
+    mc("A cosa serve la data di verifica nella decisione scritta?", ["A niente", "A controllare per tempo se la scelta funziona e correggerla", "A ricordare il compleanno", "È obbligatoria per legge"], 1,
+       "La scelta si può correggere."),
+    mc("Quale incrocio valorizza di più l'esperienza nell'automazione industriale?", ["Solo il frontend", "Sicurezza OT e IoT industriale", "La grafica", "Nessuno"], 1,
+       "Impianti, PLC e reti di fabbrica sono un plus raro."),
+]))

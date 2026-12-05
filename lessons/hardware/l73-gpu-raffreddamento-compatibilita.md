@@ -164,4 +164,4 @@ La risposta dipende dal tuo PC: conta il metodo. Un aumento di qualche decina di
 
 - Argomenti: [GPU e accelerazione hardware](#/topic/A08), [Temperature e raffreddamento](#/topic/A10), [Compatibilità dei componenti](#/topic/A15).
 - Prima: [dentro il computer](#/lesson/l14), [scheda madre, UEFI e alimentatore](#/lesson/l22), [driver](#/lesson/l23), [assemblaggio e diagnostica](#/lesson/l24).
-- Dopo: [matematica di base per l'informatica](#/topic/G01).
+- Dopo: [la matematica che serve in informatica](#/lesson/l74).

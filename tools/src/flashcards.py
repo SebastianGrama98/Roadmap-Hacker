@@ -742,3 +742,50 @@ _CARDS_8 = {
 
 for _lid, _cards in _CARDS_8.items():
     FLASHCARDS[_lid] = [dict(id=f"{_lid}-{i + 1:02d}", q=q, a=a) for i, (q, a) in enumerate(_cards)]
+
+# ------------------------------------------------------------------ blocco 6d
+_CARDS_9 = {
+    "l74": [
+        ("IVA inclusa → imponibile?", "Si divide per 1,22 (non si toglie il 22 %)."),
+        ("Variazione percentuale?", "(nuovo − vecchio) ÷ vecchio × 100; punti percentuali ≠ percentuale."),
+        ("Bit e valori?", "n bit → 2^n valori; log2 dice quanti bit servono."),
+        ("kB e KiB?", "1000 e 1024 byte: un «TB» appare come circa 931 GB in Windows."),
+        ("Bit e byte?", "100 Mbit/s ≈ 12,5 MB/s."),
+        ("Media o mediana?", "La mediana resiste ai valori anomali; per le prestazioni anche i percentili."),
+        ("Somiglianza del coseno?", "1 allineati, 0 indipendenti, −1 opposti: base della ricerca semantica."),
+    ],
+    "l75": [
+        ("ML in una riga?", "Dati + risposte → modello che ricava le regole."),
+        ("Tipi di ML?", "Supervisionato (classificazione, regressione) e non supervisionato (gruppi, anomalie)."),
+        ("Overfitting?", "Il modello impara a memoria: bravo sugli esempi, scarso sui casi nuovi."),
+        ("Come scrive un LLM?", "Prevede un pezzo di testo alla volta: produce il plausibile, non consulta fatti."),
+        ("Token?", "Pezzi di testo: misurano costo e finestra di contesto."),
+        ("Embedding?", "Vettori di significato: testi simili, vettori vicini."),
+        ("Limiti degli LLM?", "Allucinazioni, conoscenza datata, calcoli, privacy, pregiudizi, prompt injection."),
+    ],
+    "l76": [
+        ("Ingredienti del prompt?", "Compito, contesto, criteri, formato, esempi, cosa fare se non sai."),
+        ("Istruzioni e dati?", "Dati tra tag, con l'avviso di non eseguire istruzioni contenute."),
+        ("Few-shot?", "Pochi esempi vari, corretti e rappresentativi."),
+        ("Output per i programmi?", "JSON con forma precisa, sempre validato nel codice."),
+        ("Migliorare un prompt?", "Insieme di prova con risposte attese; una modifica alla volta; versioni in Git."),
+    ],
+    "l77": [
+        ("requests robusto?", "params, headers, timeout, gestione dei casi attesi, raise_for_status, RequestException."),
+        ("Limiti di richieste?", "X-RateLimit-…, 429, attese crescenti (backoff) o Retry-After."),
+        ("Chiamare un modello?", "client.messages.create(model, max_tokens, system, messages); testo nei blocchi text; token in usage."),
+        ("La memoria della chat?", "La conserva il programma e la rimanda ogni volta: va accorciata."),
+        ("Errori dell'SDK?", "APIConnectionError, APIStatusError con status_code; base APIError; nuovi tentativi già attivi."),
+        ("Costi?", "Token × prezzi ufficiali con data; limite di spesa nella console; registrare i token."),
+    ],
+    "l78": [
+        ("Percorso realistico?", "Ruolo d'ingresso raggiungibile → competenze con piano e progetti → esperienza sul campo."),
+        ("Percorsi della Fase 5?", "Sistemista e reti, cybersecurity, sviluppo, AI applicata, embedded e IoT."),
+        ("Criteri di scelta?", "Interesse, risultati, mercato vicino a te (fonte e data), compatibilità con la vita."),
+        ("Ricerca di mercato?", "Annunci su più portali, zona e remoto, data, competenze ricorrenti; ripetuta dopo un mese."),
+        ("Decisione scritta?", "Perché con prove, seconda scelta, data di verifica: si può correggere."),
+    ],
+}
+
+for _lid, _cards in _CARDS_9.items():
+    FLASHCARDS[_lid] = [dict(id=f"{_lid}-{i + 1:02d}", q=q, a=a) for i, (q, a) in enumerate(_cards)]

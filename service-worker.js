@@ -1,7 +1,7 @@
 // service-worker.js — rende l'Accademia disponibile offline.
 // FILE GENERATO da tools/build.py: modifica tools/sw-template.js, non questo file.
 
-const VERSION = "1.0.0-d244ad0322";
+const VERSION = "1.0.0-072931826c";
 const CACHE = `accademia-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -45,12 +45,17 @@ const PRECACHE = [
   "./data/resources.json",
   "./data/schedule.json",
   "./data/search-index.json",
+  "./lessons/artificial-intelligence/l74-matematica-informatica.md",
+  "./lessons/artificial-intelligence/l75-machine-learning-llm.md",
+  "./lessons/artificial-intelligence/l76-prompt-engineering.md",
+  "./lessons/artificial-intelligence/l77-api-web-modelli-ai.md",
   "./lessons/career/l00-metodo.md",
   "./lessons/career/l19-ruoli-ingresso-it.md",
   "./lessons/career/l21-lavorare-in-helpdesk.md",
   "./lessons/career/l36-cv-portfolio-github.md",
   "./lessons/career/l37-trovare-opportunita.md",
   "./lessons/career/l38-colloqui-tecnici.md",
+  "./lessons/career/l78-scegliere-specializzazione.md",
   "./lessons/cybersecurity/l53-laboratori-sicurezza.md",
   "./lessons/cybersecurity/l54-nmap-wireshark-sicurezza.md",
   "./lessons/cybersecurity/l55-attacchi-rete-contromisure.md",
