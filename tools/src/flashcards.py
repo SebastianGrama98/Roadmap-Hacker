@@ -616,3 +616,70 @@ _CARDS_6 = {
 
 for _lid, _cards in _CARDS_6.items():
     FLASHCARDS[_lid] = [dict(id=f"{_lid}-{i + 1:02d}", q=q, a=a) for i, (q, a) in enumerate(_cards)]
+
+# ------------------------------------------------------------------ blocco 6b (Fase 4: sviluppo web)
+_CARDS_7 = {
+    "l59": [
+        ("const, let, var?", "const di serie, let se il valore cambia, var da evitare."),
+        ("== o ===?", "Sempre ===: confronta anche il tipo."),
+        ("map, filter, find?", "Trasforma tutto; tiene chi rispetta la condizione; il primo che la rispetta."),
+        ("textContent o innerHTML?", "textContent per i dati: innerHTML interpreta l'HTML (XSS)."),
+        ("Reagire a un evento?", "elemento.addEventListener(\"click\", () => { … })."),
+        ("Schema della pagina interattiva?", "Dati in una variabile → funzione che disegna → eventi che cambiano i dati e ridisegnano."),
+    ],
+    "l60": [
+        ("I tre strati?", "Presentazione, logica, dati."),
+        ("Frontend e backend?", "Browser (nessuna fiducia) e server (validazione, permessi, database)."),
+        ("API web?", "Indirizzi che rispondono con dati (JSON) invece che con pagine."),
+        ("Regole del JSON?", "Virgolette doppie, niente virgole finali, niente commenti, true/false/null minuscoli."),
+        ("JSON in Python e JS?", "json.loads/json.dumps; JSON.parse/JSON.stringify."),
+        ("fetch?", "await fetch(url); controlla risposta.ok; await risposta.json(); errori con try/catch."),
+    ],
+    "l61": [
+        ("Mobile first?", "Stile per il telefono, poi @media (min-width: …) per schermi larghi."),
+        ("Grid a tre colonne?", "display: grid; grid-template-columns: repeat(3, 1fr); gap."),
+        ("Colonne automatiche?", "repeat(auto-fill, minmax(16rem, 1fr))."),
+        ("Telefono: regole d'oro?", "Meta viewport, elementi alti circa 44 px, testo 16 px, niente larghezze fisse."),
+        ("Accessibilità di base?", "Etichette, elementi veri, :focus-visible, aria-live, colore mai unica informazione, contrasto."),
+    ],
+    "l62": [
+        ("Ambiente virtuale?", "python3 -m venv .venv; attivazione; pip install flask; requirements.txt."),
+        ("Rotta con parametro?", "@app.route(\"/ticket/<int:tid>\")."),
+        ("Avviare in sviluppo?", "flask --app app run --debug (mai in produzione: debugger)."),
+        ("Jinja?", "{{ }} con escape automatico, {% for %}…{% else %}, {% if %}, extends e block, url_for."),
+        ("Post/Redirect/Get?", "Dopo un POST riuscito si risponde con un reindirizzamento: niente doppioni ricaricando."),
+    ],
+    "l63": [
+        ("REST?", "Risorse con indirizzi, metodi per le azioni, codici per gli esiti, JSON per i dati."),
+        ("Metodi?", "GET legge, POST crea (201), PATCH modifica in parte, PUT sostituisce, DELETE cancella (204)."),
+        ("Codici da sapere?", "200, 201, 204, 400, 401, 403, 404, 405, 409, 500."),
+        ("Flask e JSON?", "jsonify, request.get_json(silent=True), return dati, codice."),
+        ("curl per le API?", "-X metodo, -H \"Content-Type: application/json\", -d corpo, -i risposta completa."),
+        ("Metodo di debugging?", "Riproduci, codice di stato, log e traceback dal basso, isola, un'ipotesi alla volta, verifica."),
+    ],
+    "l64": [
+        ("SQLite o PostgreSQL?", "File per sviluppo e piccole app; server per molti utenti, permessi, dati importanti."),
+        ("Query parametrizzata?", "execute(\"… WHERE id = ?\", (tid,)) in SQLite; %s in psycopg."),
+        ("Transazioni?", "commit() conferma, rollback() annulla."),
+        ("Vincoli?", "NOT NULL, CHECK, DEFAULT, PRIMARY KEY, REFERENCES: seconda linea di difesa."),
+        ("PostgreSQL e l'app?", "Utente dedicato, permessi minimi, credenziali in DATABASE_URL, backup con pg_dump."),
+    ],
+    "l65": [
+        ("Password nell'app?", "generate_password_hash / check_password_hash: hash lento con sale."),
+        ("Sessione Flask?", "Cookie firmato con SECRET_KEY: leggibile, non modificabile; solo l'id utente."),
+        ("SECRET_KEY?", "secrets.token_hex(32), da variabile d'ambiente, mai nel repository."),
+        ("Login corretto?", "Messaggio unico, session.clear(), controllo di prossima, log dei fallimenti, logout con POST."),
+        ("Cookie sicuri?", "HttpOnly, SameSite=Lax, Secure con HTTPS."),
+        ("Per la produzione?", "Token CSRF, limiti ai tentativi, MFA o SSO, permessi per ruolo."),
+    ],
+    "l66": [
+        ("Comandi dei rami?", "git switch -c, git switch, git merge, git branch -d, git push -u origin ramo."),
+        ("Conflitto?", "Scegli la versione, togli i segni, git add, git commit."),
+        ("Pull request?", "Piccola; descrizione con cosa, perché, come provarla."),
+        ("Revisione?", "Funziona, è sicuro, si capisce, è documentato; commenti sul codice con proposte."),
+        ("Repository pulito?", ".gitignore (.venv, *.db, .env), messaggi chiari, un commit per cambiamento, main protetto."),
+    ],
+}
+
+for _lid, _cards in _CARDS_7.items():
+    FLASHCARDS[_lid] = [dict(id=f"{_lid}-{i + 1:02d}", q=q, a=a) for i, (q, a) in enumerate(_cards)]

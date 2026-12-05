@@ -1579,3 +1579,127 @@ QUIZZES.append(Q("l58", "Verifica · Lezione 58: Burp Suite e OWASP Top 10", "le
     mc("Perché Juice Shop è pubblicato su 127.0.0.1 e raggiunto con un tunnel SSH?", ["Per velocità", "Perché è vulnerabile apposta e non deve essere raggiungibile dalla rete",
                                                                                      "Perché Docker lo richiede", "Per il certificato"], 1, "Solo tu, autenticato con la chiave, lo raggiungi."),
 ]))
+
+# ------------------------------------------------------------------ blocco 6b (Fase 4: sviluppo web)
+QUIZZES.append(Q("l59", "Verifica · Lezione 59: JavaScript", "lezione", lesson="l59", questions=[
+    mc("Cosa restituisce `\"5\" + 1` in JavaScript?", ["6", "\"51\"", "NaN", "errore"], 1, "Con una stringa, + unisce testo."),
+    mc("Quale confronto usi di solito?", ["==", "===", "=", "!="], 1, "=== confronta anche il tipo, senza conversioni."),
+    mc("Quale parola usi per una variabile che non cambierà?", ["var", "let", "const", "def"], 2, "let solo se il valore cambia; var è da evitare."),
+    mc("Quale metodo restituisce i soli elementi che rispettano una condizione?", ["map", "filter", "find", "push"], 1,
+       "find restituisce solo il primo; map trasforma."),
+    mc("Per inserire nella pagina un testo scritto da un utente usi…", ["innerHTML", "textContent", "document.write", "eval"], 1,
+       "innerHTML interpreterebbe l'HTML: rischio XSS."),
+    txt("Quale metodo collega una funzione a un evento?", ["addEventListener"], "Per esempio click, input, change, submit."),
+    mc("Nell'evento submit di un modulo gestito da JavaScript, cosa chiami di solito per primo?", ["evento.preventDefault()", "location.reload()",
+                                                                                                 "alert()", "console.clear()"], 0,
+       "Impedisce al browser di ricaricare la pagina."),
+    mc("querySelector non trova l'elemento. Cosa restituisce?", ["undefined", "null", "una stringa vuota", "un errore subito"], 1,
+       "L'errore arriva dopo, quando provi a usarlo: Cannot read properties of null."),
+]))
+
+QUIZZES.append(Q("l60", "Verifica · Lezione 60: frontend, backend e JSON", "lezione", lesson="l60", questions=[
+    mc("La regola «una fattura non può avere importo negativo» appartiene allo strato…", ["di presentazione", "di logica", "dei dati", "di rete"], 1,
+       "Va controllata nel backend; nel frontend al massimo come comodità."),
+    mc("Dove contano i controlli di sicurezza?", ["Nel frontend", "Nel backend", "Nel CSS", "Nel DNS"], 1, "Tutto ciò che arriva dal browser può essere modificato."),
+    multi("Quali sono errori in un file JSON?", ["Chiavi tra apici singoli", "Virgola dopo l'ultimo elemento", "Commenti", "Numeri senza virgolette"], [0, 1, 2],
+          "I numeri senza virgolette sono corretti."),
+    mc("Quale funzione Python trasforma dati in testo JSON?", ["json.loads", "json.dumps", "json.parse", "json.stringify"], 1,
+       "json.loads fa il contrario; in JavaScript ci sono JSON.parse e JSON.stringify."),
+    mc("A cosa serve `ensure_ascii=False`?", ["A comprimere", "A scrivere le lettere accentate così come sono", "A validare", "A cifrare"], 1,
+       "Senza, città diventa citt\\u00e0."),
+    mc("Una pagina aperta con doppio clic (file://) non riesce a fare fetch di un file JSON. Soluzione?", ["Cambiare browser", "Servire la cartella con un server web, per esempio python3 -m http.server",
+                                                                                                         "Usare innerHTML", "Rinominare il file"], 1,
+       "Da file:// il browser blocca le richieste."),
+    mc("Cosa significa `risposta.ok` vero?", ["Codice tra 200 e 299", "Codice 404", "Risposta in JSON", "Connessione cifrata"], 0, "Altrimenti si lancia un errore."),
+]))
+
+QUIZZES.append(Q("l61", "Verifica · Lezione 61: pagine interattive e responsive", "lezione", lesson="l61", questions=[
+    mc("Cosa significa mobile first?", ["Solo app per telefono", "Stile prima per lo schermo piccolo, poi media query per quelli larghi",
+                                       "Nascondere il menu", "Usare solo immagini piccole"], 1, "Costringe a scegliere cosa conta davvero."),
+    mc("Con `@media (min-width: 40rem)` le regole valgono…", ["sotto i 40rem", "da 40rem in su", "solo a 40rem", "sempre"], 1, "È lo stile mobile first."),
+    mc("Cosa fa `grid-template-columns: repeat(3, 1fr)`?", ["Tre righe", "Tre colonne uguali", "Tre elementi nascosti", "Un margine di 3"], 1,
+       "1fr è una parte dello spazio libero."),
+    mc("Perché usare un `<button>` invece di un `<div>` cliccabile?", ["È più bello", "Funziona da tastiera ed è riconosciuto dai lettori di schermo",
+                                                                      "È più veloce", "Non serve il CSS"], 1, "Accessibilità di serie."),
+    mc("A cosa serve `aria-live=\"polite\"` sul messaggio di stato?", ["A colorarlo", "A far annunciare i cambiamenti ai lettori di schermo", "A nasconderlo", "A ingrandirlo"], 1,
+       "Senza interrompere l'utente."),
+    mc("Senza il meta viewport, sul telefono la pagina…", ["è perfetta", "viene impaginata come su uno schermo largo e rimpicciolita", "non si apre", "è in bianco e nero"], 1,
+       "Le media query vedono uno schermo largo."),
+    mc("Perché `ordina` lavora su `[...ticket]`?", ["Per velocità", "Per non modificare l'array originale", "Per ordinare al contrario", "È obbligatorio"], 1,
+       "sort modifica l'array su cui lavora."),
+]))
+
+QUIZZES.append(Q("l62", "Verifica · Lezione 62: Flask", "lezione", lesson="l62", questions=[
+    mc("A cosa serve l'ambiente virtuale?", ["A cifrare il codice", "A tenere separate le librerie di ogni progetto", "A eseguire più veloce", "A pubblicare su Internet"], 1,
+       "La cartella .venv non va nel repository."),
+    mc("Con la rotta `/ticket/<int:tid>`, cosa succede chiedendo `/ticket/abc`?", ["tid vale abc", "404", "500", "tid vale 0"], 1, "int: accetta solo numeri."),
+    mc("Cosa succede con POST a una rotta che accetta solo GET?", ["200", "404", "405", "500"], 2, "Metodo non consentito."),
+    mc("Perché la modalità di debug non va mai in produzione?", ["È lenta", "Il debugger permette di eseguire codice sul server", "Consuma RAM", "Non supporta HTTPS"], 1,
+       "In produzione: server WSGI dietro nginx, senza --debug."),
+    mc("Jinja con `{{ t['titolo'] }}` e un titolo `<script>`…", ["esegue lo script", "mostra il testo grazie all'escape automatico", "dà errore", "cancella il titolo"], 1,
+       "L'escape si disattiva solo con |safe."),
+    order("Ordina lo schema Post/Redirect/Get.", ["GET mostra il modulo", "POST invia i dati", "Il server valida e salva", "Il server risponde con un reindirizzamento",
+                                                  "Il browser chiede la nuova pagina con GET"], "Ricaricare non crea doppioni."),
+    txt("Quale funzione di Flask costruisce l'indirizzo di una rotta dal nome della funzione?", ["url_for"], "I collegamenti si aggiornano da soli."),
+]))
+
+QUIZZES.append(Q("l63", "Verifica · Lezione 63: API REST e debugging", "lezione", lesson="l63", questions=[
+    mc("Per creare un ticket via API usi…", ["GET /api/creaTicket", "POST /api/ticket", "PUT /api/nuovo", "GET /api/ticket?crea=1"], 1, "L'azione la dice il metodo."),
+    mc("Quale codice restituisci quando hai creato una risorsa?", ["200", "201", "204", "302"], 1, "Created."),
+    mc("Un codice 5xx indica…", ["un problema nella richiesta", "un problema nel server", "un reindirizzamento", "tutto bene"], 1, "4xx è un problema di chi chiama."),
+    mc("401 e 403: qual è la differenza?", ["Nessuna", "401 non autenticato, 403 autenticato ma senza permesso", "401 server, 403 client", "403 è più grave"], 1,
+       "Con 403 sai chi sei, ma non puoi."),
+    mc("Quale metodo non deve mai modificare dati?", ["POST", "PATCH", "GET", "DELETE"], 2, "Browser e cache si sentono liberi di ripeterlo."),
+    mc("In una traccia Python (traceback), dove leggi il tipo di errore?", ["Nella prima riga", "Nell'ultima riga", "Nel mezzo", "Non c'è"], 1,
+       "Le righe sopra dicono dove è successo."),
+    txt("Quale opzione di curl mostra codice di stato e intestazioni della risposta?", ["-i", "--include"], "-v mostra tutto lo scambio."),
+    mc("Perché il JSON non valido restituisce 400 e non 500 nel mini helpdesk?", ["Per caso", "get_json(silent=True) restituisce None e il codice lo controlla",
+                                                                                 "Flask lo corregge", "Il browser lo blocca"], 1, "Gli errori della richiesta vanno gestiti."),
+]))
+
+QUIZZES.append(Q("l64", "Verifica · Lezione 64: database nelle applicazioni", "lezione", lesson="l64", questions=[
+    mc("Qual è il segnaposto delle query parametrizzate in SQLite?", ["%s", "?", "{}", "$1"], 1, "In psycopg per PostgreSQL è %s."),
+    mc("Cosa non va in `db.execute(\"SELECT * FROM ticket WHERE id = ?\", tid)`?", ["Niente", "I parametri vanno in una tupla: (tid,)", "Manca il punto e virgola", "Serve %s"], 1,
+       "La virgola fa la differenza."),
+    mc("Una modifica fatta con UPDATE non resta. Cosa manca probabilmente?", ["commit()", "rollback()", "close()", "SELECT"], 0, "Senza commit la modifica viene scartata."),
+    mc("A cosa servono i vincoli CHECK nello schema?", ["A velocizzare", "A rifiutare dati non validi anche se il codice sbaglia", "A cifrare", "A fare backup"], 1,
+       "Seconda linea di difesa."),
+    mc("Quando passare da SQLite a PostgreSQL?", ["Sempre, subito", "Quando molti utenti scrivono insieme o servono permessi e server dedicati", "Mai", "Solo con Windows"], 1,
+       "SQLite resta ottimo per sviluppo e piccoli programmi."),
+    mc("Con quale utente si collega l'applicazione a PostgreSQL?", ["postgres", "Un utente dedicato con permessi solo sul suo database", "root", "Nessuno"], 1,
+       "Privilegio minimo."),
+    txt("Quale comando fa il backup logico di un database PostgreSQL?", ["pg_dump"], "Poi copia altrove e prova di ripristino."),
+]))
+
+QUIZZES.append(Q("l65", "Verifica · Lezione 65: autenticazione nelle applicazioni", "lezione", lesson="l65", questions=[
+    mc("Come si salvano le password?", ["In chiaro", "Cifrate con una chiave", "Con un hash lento e un sale, per esempio con generate_password_hash", "In Base64"], 2,
+       "La password non viene mai salvata."),
+    mc("Il cookie di sessione di Flask è…", ["cifrato e illeggibile", "firmato: leggibile ma non modificabile", "un hash della password", "salvato sul server"], 1,
+       "Per questo contiene solo l'id dell'utente."),
+    mc("Dove sta la SECRET_KEY?", ["Nel codice", "In una variabile d'ambiente, fuori dal repository", "Nel README", "Nel cookie"], 1,
+       "Chi la conosce può fabbricare sessioni."),
+    mc("Quale messaggio d'errore dà il login?", ["Utente inesistente", "Password sbagliata", "Nome utente o password non corretti", "Riprova tra un'ora"], 2,
+       "Non rivela quali utenti esistono."),
+    mc("Perché chiamare session.clear() al login?", ["Per velocità", "Contro la session fixation", "Per cancellare l'utente", "Per il logout"], 1,
+       "Una sessione preparata da altri non sopravvive."),
+    mc("Perché si controlla il parametro `prossima`?", ["Per gli accenti", "Per evitare un open redirect verso siti esterni", "Per la lingua", "Per i cookie"], 1,
+       "Utile ai truffatori nel phishing."),
+    multi("Cosa serve ancora per un login in produzione?", ["Token CSRF", "Limiti ai tentativi", "MFA o SSO", "Mostrare la password in chiaro"], [0, 1, 2],
+          "E i permessi per ruolo."),
+]))
+
+QUIZZES.append(Q("l66", "Verifica · Lezione 66: Git nei progetti", "lezione", lesson="l66", questions=[
+    txt("Quale comando crea un nuovo ramo e ci passa?", ["git switch -c", "git checkout -b"], "Per esempio git switch -c funzione/commenti."),
+    mc("Quando nasce un conflitto?", ["Sempre a ogni merge", "Quando due rami modificano le stesse righe", "Quando si cancella un ramo", "Quando si fa push"], 1,
+       "Git chiede a te di scegliere."),
+    order("Ordina la risoluzione di un conflitto.", ["Apri il file e scegli la versione giusta", "Togli i segni <<<<<<<, =======, >>>>>>>", "git add del file", "git commit"],
+          "git status mostra i file in conflitto."),
+    mc("Cosa deve contenere la descrizione di una pull request?", ["Solo il titolo", "Cosa cambia, perché, come provarla", "Il codice intero", "Nulla"], 1,
+       "Una PR piccola viene rivista bene."),
+    mc("Quale commento di revisione è utile?", ["Codice pericoloso", "Qui la query incolla il valore: proverei con un parametro ?, per evitare l'iniezione",
+                                                "Rifallo", "Non mi piace"], 1, "Concreto, motivato, con una proposta."),
+    mc("Quale messaggio di commit è migliore?", ["fix", "modifiche", "Corregge il reindirizzamento dopo il login", "aggiornato app.py"], 2,
+       "Fa capire la modifica senza aprire i file."),
+    mc("Perché proteggere il ramo main?", ["Per risparmiare spazio", "Perché ogni modifica passi da una pull request", "Per renderlo privato", "Per velocità"], 1,
+       "Anche da soli rende la storia leggibile."),
+]))

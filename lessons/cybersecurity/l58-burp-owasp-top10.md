@@ -188,4 +188,4 @@ Juice Shop è vulnerabile per definizione: esporlo sulla rete, anche solo del la
 
 - Argomenti: [Burp Suite](#/topic/F14), [OWASP Top 10](#/topic/F15). Progetto: [P12 · Laboratorio di cybersecurity](#/project/P12).
 - Prima: [HTTP](#/lesson/l09), [SQL](#/lesson/l35), [crittografia e TLS](#/lesson/l46), [Docker](#/lesson/l51), [hardening](#/lesson/l57).
-- Dopo: [JavaScript](#/topic/D18).
+- Dopo: [JavaScript](#/lesson/l59).

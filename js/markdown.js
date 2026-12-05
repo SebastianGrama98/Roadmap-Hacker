@@ -14,7 +14,7 @@ export function slugify(s) {
 
 export function inline(text) {
   const codes = [];
-  let s = String(text).replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
+  let s = String(text).replace(/``\s?(.+?)\s?``|`([^`]+)`/g, (_, d, c) => { codes.push(d ?? c); return `\u0000${codes.length - 1}\u0000`; });
   s = esc(s);
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
     const u = url.replace(/&amp;/g, '&');
