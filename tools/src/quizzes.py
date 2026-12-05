@@ -1483,3 +1483,99 @@ QUIZZES.append(Q("l52", "Verifica · Lezione 52: reti aziendali, cloud e amminis
     mc("Dove vanno le password degli apparati di rete?", ["Nella documentazione", "In un gestore di password aziendale", "Nel README", "Sull'etichetta dell'apparato"], 1,
        "La documentazione descrive, non contiene segreti."),
 ]))
+
+# ------------------------------------------------------------------ blocco 6a (Fase 4: sicurezza)
+QUIZZES.append(Q("l53", "Verifica · Lezione 53: laboratori di cybersecurity", "lezione", lesson="l53", questions=[
+    multi("Dove puoi esercitarti con tecniche di attacco?", ["Sulle tue VM", "Nei laboratori di TryHackMe", "Sulla rete dell'azienda dove lavori, per aiutare",
+                                                              "Su sistemi con autorizzazione scritta del proprietario"], [0, 1, 3],
+          "Senza autorizzazione esplicita, anche con buone intenzioni, è vietato."),
+    mc("Quale articolo del Codice penale italiano punisce l'accesso abusivo a un sistema informatico?", ["615-ter", "640", "595", "612-bis"], 0,
+       "Anche una scansione non autorizzata può creare problemi seri."),
+    mc("Un analista SOC appartiene al lato…", ["attacco autorizzato", "difesa", "sviluppo", "commerciale"], 1, "Monitora, rileva e risponde agli incidenti."),
+    mc("Qual è la sezione più importante della scheda di una stanza?", ["Il punteggio", "La difesa: come evitare o rilevare l'attacco", "Il tempo impiegato", "Il nome della stanza"], 1,
+       "Chi assume vuole persone che traducono una tecnica in una contromisura."),
+    mc("Ti blocchi su una domanda. Cosa fai per prima cosa?", ["Copio una soluzione online", "Uso i suggerimenti della stanza e la documentazione dello strumento",
+                                                              "Salto la stanza", "Chiedo la risposta in un forum"], 1,
+       "La soluzione altrui è l'ultima risorsa, e poi si rifà il passaggio da soli."),
+    mc("Cosa metti nel portfolio dalla pratica sui laboratori?", ["Le risposte delle sfide attive", "Percorsi completati, appunti sui concetti e laboratori costruiti da te",
+                                                                  "Le password trovate", "Niente"], 1, "Rispetta le regole di pubblicazione delle piattaforme."),
+]))
+
+QUIZZES.append(Q("l54", "Verifica · Lezione 54: Nmap e Wireshark per la sicurezza", "lezione", lesson="l54", questions=[
+    mc("Nmap riceve un RST in risposta al SYN. La porta è…", ["open", "closed", "filtered", "nascosta"], 1, "L'host risponde, ma nessun programma ascolta."),
+    mc("Nessuna risposta al SYN significa di solito…", ["open", "closed", "filtered: un firewall scarta i pacchetti", "host spento di sicuro"], 2,
+       "È lo stato desiderato per le porte che non servono."),
+    txt("Quale opzione di Nmap riconosce servizi e versioni?", ["-sV"], "Le versioni si confrontano con le vulnerabilità note."),
+    mc("Quale comando scopre gli host accesi senza scansionare le porte?", ["nmap -sn 192.168.60.0/24", "nmap -p- 192.168.60.0/24", "nmap -sV", "nmap -sU"], 0,
+       "-sn sta per «no port scan»."),
+    mc("L'intestazione `Authorization: Basic c2ViYTpwcm92YTEyMw==` è…", ["cifrata", "solo codificata in Base64: leggibile da chiunque", "un hash", "una firma"], 1,
+       "Base64 non è cifratura: serve HTTPS."),
+    mc("Quale filtro di Wireshark mostra i SYN senza ACK, tipici di una scansione?", ["tcp.flags.syn == 1 && tcp.flags.ack == 0", "http.authorization",
+                                                                                     "dns", "tcp.flags.reset == 1"], 0, "Molti SYN verso porte diverse in pochi secondi."),
+    mc("Cosa ti permette di verificare Nmap che la configurazione da sola non garantisce?", ["La velocità del server", "Quali porte sono davvero raggiungibili dall'esterno",
+                                                                                            "La password di root", "Lo spazio su disco"], 1, "Ricorda le porte di Docker che aggirano ufw."),
+]))
+
+QUIZZES.append(Q("l55", "Verifica · Lezione 55: attacchi alla rete locale", "lezione", lesson="l55", questions=[
+    mc("Nell'ARP spoofing l'attaccante…", ["indovina la password del Wi-Fi", "si fa passare per un altro indirizzo IP, spesso il gateway",
+                                          "spegne lo switch", "cambia il DNS pubblico"], 1, "Così il traffico passa da lui."),
+    mc("Alcuni PC ricevono un gateway sconosciuto dal DHCP. Ipotesi più probabile?", ["Guasto della CPU", "Un server DHCP intruso nella rete", "Il DNS", "Il firewall"], 1,
+       "Spesso un router domestico collegato per sbaglio."),
+    mc("Con il DHCP snooping, quale porta dichiari fidata?", ["Tutte", "Solo quella verso il server DHCP vero", "Quelle dei PC", "Nessuna"], 1,
+       "Le risposte DHCP dalle altre porte vengono scartate."),
+    mc("Con `switchport port-security maximum 1` e `violation shutdown`, colleghi un secondo dispositivo. Cosa succede?", ["Funziona", "La porta va in err-disabled",
+                                                                                                                          "Lo switch si riavvia", "Cambia VLAN"], 1,
+       "Si riattiva con shutdown e no shutdown dopo la verifica."),
+    mc("Una rete Wi-Fi con un nome quasi identico a quella vera può essere…", ["un ripetitore", "un falso access point (evil twin)", "la rete 5 GHz", "un errore del telefono"], 1,
+       "Con il Wi-Fi Enterprise e il controllo degli AP si riduce il rischio."),
+    mc("Perché cifrare il traffico anche con gli switch protetti?", ["Per velocità", "Perché nessuna protezione è perfetta: chi è in mezzo vede solo dati cifrati",
+                                                                    "È obbligatorio per legge", "Non serve"], 1, "Difesa a più livelli."),
+]))
+
+QUIZZES.append(Q("l56", "Verifica · Lezione 56: analisi dei log di sicurezza", "lezione", lesson="l56", questions=[
+    mc("Quale ID di evento di Windows indica un accesso fallito?", ["4624", "4625", "4720", "1102"], 1, "4624 è l'accesso riuscito."),
+    mc("Cosa indica l'evento 1102 nel registro Sicurezza?", ["Accesso riuscito", "Registro di controllo cancellato", "Account bloccato", "Nuovo servizio"], 1,
+       "Senza manutenzione documentata, è un segnale grave."),
+    mc("Un accesso di tipo 10 è…", ["al computer", "dalla rete", "con desktop remoto", "da un servizio"], 2, "Tipo 2 interattivo, 3 di rete, 10 desktop remoto."),
+    mc("Quale sequenza è più preoccupante?", ["Dieci 4625 e poi nulla", "Dieci 4625 e poi un 4624 per lo stesso utente dallo stesso IP",
+                                             "Un 4624 alle 8:30", "Un 4634"], 1, "Dopo molti tentativi, uno è riuscito."),
+    mc("Perché la correlazione richiede orologi sincronizzati?", ["Per estetica", "Altrimenti l'ordine degli eventi tra fonti diverse è sbagliato",
+                                                                 "Per lo spazio su disco", "Non serve"], 1, "NTP su tutti i sistemi e fuso orario annotato."),
+    txt("Quale cmdlet legge gli eventi di Windows con filtri per registro, ID e data?", ["Get-WinEvent"], "Con -FilterHashtable."),
+    mc("A cosa serve un SIEM?", ["A cifrare i dischi", "A raccogliere i log di molti sistemi, cercarli e generare allarmi", "A fare i backup", "A gestire le VPN"], 1,
+       "Esistono prodotti commerciali e open source come Wazuh."),
+]))
+
+QUIZZES.append(Q("l57", "Verifica · Lezione 57: hardening", "lezione", lesson="l57", questions=[
+    mc("Disinstallare un servizio mai usato applica il principio…", ["del privilegio minimo", "della superficie d'attacco minima", "della registrazione", "della cifratura"], 1,
+       "Meno cose ci sono, meno se ne possono attaccare."),
+    mc("Perché cercare il gruppo degli amministratori con il SID S-1-5-32-544?", ["È più veloce", "Il nome del gruppo cambia con la lingua di Windows",
+                                                                                 "È obbligatorio", "Mostra anche le password"], 1, "Il SID è sempre lo stesso."),
+    mc("SMB versione 1 va…", ["attivato per compatibilità", "disattivato: è obsoleto e sfruttato da worm famosi", "usato per i backup", "aggiornato a mano"], 1,
+       "Nelle versioni recenti di Windows non è installato di serie."),
+    txt("Quale comando avvia la verifica di sicurezza di Lynis?", ["sudo lynis audit system", "lynis audit system"], "Produce un indice, avvisi e suggerimenti."),
+    mc("I suggerimenti di Lynis vanno…", ["applicati tutti subito", "valutati uno per uno, con la decisione scritta", "ignorati", "applicati solo di notte"], 1,
+       "Per ogni voce: lo faccio, non serve qui perché…, più avanti."),
+    mc("Un file SUID di root in una cartella nascosta di un utente è…", ["normale", "un possibile segno di compromissione", "un file di sistema", "un backup"], 1,
+       "Chi lo esegue ottiene i permessi di root."),
+    mc("Cosa non può mancare nel registro delle modifiche?", ["Il colore", "Come annullare la modifica", "Il nome del fornitore", "Il prezzo"], 1,
+       "Insieme a data, sistema, motivo e prova."),
+]))
+
+QUIZZES.append(Q("l58", "Verifica · Lezione 58: Burp Suite e OWASP Top 10", "lezione", lesson="l58", questions=[
+    mc("Qual è la prima categoria dell'OWASP Top 10:2025?", ["Injection", "Broken Access Control", "Cryptographic Failures", "Security Misconfiguration"], 1,
+       "Un utente vede o fa ciò che non dovrebbe."),
+    mc("Quale categoria è nuova nell'edizione 2025?", ["Injection", "Mishandling of Exceptional Conditions", "Cryptographic Failures", "Broken Access Control"], 1,
+       "Insieme a Software Supply Chain Failures."),
+    mc("Cambi l'ID del carrello nella richiesta e vedi quello di un altro cliente. Categoria?", ["A01 Broken Access Control", "A05 Injection",
+                                                                                               "A04 Cryptographic Failures", "A09 Logging"], 0,
+       "Il server non verifica a chi appartiene la risorsa."),
+    mc("La difesa principale dall'iniezione SQL è…", ["un antivirus", "le query parametrizzate", "nascondere il modulo", "un controllo in JavaScript"], 1,
+       "I valori viaggiano separati dal comando."),
+    mc("Un controllo fatto solo in JavaScript nel browser…", ["basta", "si aggira inviando la richiesta modificata: il server deve ricontrollare", "è il più sicuro", "blocca Burp"], 1,
+       "Tutto ciò che arriva dal browser può essere modificato."),
+    mc("A cosa serve il Repeater di Burp Suite?", ["A ripetere e modificare una richiesta per confrontare le risposte", "A scansionare porte", "A cifrare", "A salvare password"], 0,
+       "Lo storico è in Proxy → HTTP history."),
+    mc("Perché Juice Shop è pubblicato su 127.0.0.1 e raggiunto con un tunnel SSH?", ["Per velocità", "Perché è vulnerabile apposta e non deve essere raggiungibile dalla rete",
+                                                                                     "Perché Docker lo richiede", "Per il certificato"], 1, "Solo tu, autenticato con la chiave, lo raggiungi."),
+]))

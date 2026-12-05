@@ -564,3 +564,55 @@ _CARDS_5 = {
 
 for _lid, _cards in _CARDS_5.items():
     FLASHCARDS[_lid] = [dict(id=f"{_lid}-{i + 1:02d}", q=q, a=a) for i, (q, a) in enumerate(_cards)]
+
+# ------------------------------------------------------------------ blocco 6a (Fase 4: sicurezza)
+_CARDS_6 = {
+    "l53": [
+        ("Dove si pratica l'attacco?", "Solo su sistemi tuoi, laboratori dedicati o con autorizzazione scritta (art. 615-ter c.p.)."),
+        ("Difesa e attacco?", "Blue team: SOC, risposta, hardening. Red team: penetration test autorizzati."),
+        ("Percorsi per iniziare su TryHackMe?", "Pre Security e Cyber Security 101 (controlla i contenuti attuali sul sito)."),
+        ("Scheda di una stanza?", "Obiettivo, comandi, osservazioni, blocchi, difesa."),
+        ("Cosa pubblicare?", "Percorsi, appunti sui concetti, laboratori tuoi; mai le soluzioni delle sfide attive."),
+    ],
+    "l54": [
+        ("Stati delle porte?", "open (risponde un programma), closed (RST), filtered (nessuna risposta: firewall)."),
+        ("Comandi Nmap base?", "-sn host, -p porte, -p- tutte, -sV versioni, -sU UDP, -oN salva."),
+        ("Base64?", "Codifica, non cifratura: HTTP Basic è leggibile senza HTTPS."),
+        ("Una scansione in Wireshark?", "Molti SYN verso porte diverse in pochi secondi, molti RST; filtro tcp.flags.syn == 1 && tcp.flags.ack == 0."),
+        ("Regola del difensore?", "Ogni porta aperta deve avere un motivo documentato."),
+    ],
+    "l55": [
+        ("Perché ARP e DHCP sono attaccabili?", "Si fidano di chi risponde per primo."),
+        ("Attacchi della rete locale?", "Sniffing, ARP spoofing, falso DHCP, MAC flooding, evil twin, DNS falsificato."),
+        ("Port security?", "maximum 1, mac-address sticky, violation shutdown; riattivare con shutdown/no shutdown."),
+        ("DHCP snooping?", "Solo la porta trust verso il DHCP vero può rispondere."),
+        ("Trovare un DHCP intruso?", "ipconfig /all sul PC, show mac address-table sullo switch."),
+    ],
+    "l56": [
+        ("Eventi Windows chiave?", "4624 ok, 4625 fallito, 4672 privilegi, 4720 nuovo utente, 4740 blocco, 1102 registro cancellato, 7045 nuovo servizio."),
+        ("Tipi di accesso?", "2 interattivo, 3 rete, 10 desktop remoto."),
+        ("Get-WinEvent con filtro?", "-FilterHashtable @{LogName='Security'; Id=4625; StartTime=…}."),
+        ("Linux: chi ha usato sudo?", "journalctl _COMM=sudo --since today."),
+        ("Metodo di analisi?", "Domanda, fonti, filtro, correlazione, conclusione con livello di certezza."),
+        ("Prerequisito della correlazione?", "Orologi sincronizzati (NTP) e fuso orario annotato."),
+    ],
+    "l57": [
+        ("Principi dell'hardening?", "Superficie minima, privilegio minimo, aggiornamenti, baseline, registrazione, un passo alla volta."),
+        ("Riferimenti?", "CIS Benchmarks, baseline Microsoft (Security Compliance Toolkit), guide della distribuzione."),
+        ("Amministratori locali di Windows?", "Get-LocalGroupMember -SID S-1-5-32-544."),
+        ("File SUID?", "sudo find / -xdev -perm -4000 -type f; uno inatteso è un allarme."),
+        ("Lynis?", "sudo lynis audit system: indice, avvisi, suggerimenti da valutare."),
+        ("Registro delle modifiche?", "Data, sistema, modifica, motivo, prova, come annullare."),
+    ],
+    "l58": [
+        ("OWASP Top 10:2025 (1-5)?", "Broken Access Control, Security Misconfiguration, Software Supply Chain Failures, Cryptographic Failures, Injection."),
+        ("OWASP Top 10:2025 (6-10)?", "Insecure Design, Authentication Failures, Software or Data Integrity Failures, Security Logging and Alerting Failures, Mishandling of Exceptional Conditions."),
+        ("Difesa da A01?", "Il server verifica a ogni richiesta che la risorsa appartenga all'utente."),
+        ("Difesa da A05?", "Query parametrizzate; mai comandi costruiti con dati esterni."),
+        ("Burp Suite?", "Proxy (Intercept, HTTP history), Repeater, Scope; browser integrato."),
+        ("Dove esercitarsi sul web?", "OWASP Juice Shop nel tuo laboratorio, Web Security Academy di PortSwigger."),
+    ],
+}
+
+for _lid, _cards in _CARDS_6.items():
+    FLASHCARDS[_lid] = [dict(id=f"{_lid}-{i + 1:02d}", q=q, a=a) for i, (q, a) in enumerate(_cards)]
