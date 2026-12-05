@@ -1,7 +1,7 @@
 // service-worker.js — rende l'Accademia disponibile offline.
 // FILE GENERATO da tools/build.py: modifica tools/sw-template.js, non questo file.
 
-const VERSION = "1.0.0-e7396eb81c";
+const VERSION = "1.0.0-eccc3cf8ce";
 const CACHE = `accademia-${VERSION}`;
 const PRECACHE = [
   "./",
@@ -60,6 +60,9 @@ const PRECACHE = [
   "./lessons/networks/l09-tcp-udp-http.md",
   "./lessons/networks/l12-switch-router-packet-tracer.md",
   "./lessons/networks/l16-wireshark-diagnosi.md",
+  "./lessons/networks/l48-vlan-routing.md",
+  "./lessons/networks/l49-firewall-segmentazione.md",
+  "./lessons/networks/l50-wifi-vpn.md",
   "./lessons/programming/l07-python-basi.md",
   "./lessons/programming/l11-python-condizioni-cicli.md",
   "./lessons/programming/l18-python-liste.md",
@@ -69,7 +72,15 @@ const PRECACHE = [
   "./lessons/programming/l29-git-github.md",
   "./lessons/programming/l34-python-allenamento.md",
   "./lessons/programming/l35-database-sql.md",
+  "./lessons/programming/l43-bash-script.md",
+  "./lessons/programming/l44-python-automazione.md",
+  "./lessons/programming/l45-html-css.md",
   "./lessons/security/l20-cia-phishing.md",
+  "./lessons/security/l39-minacce-malware-registro.md",
+  "./lessons/security/l46-hash-crittografia-tls.md",
+  "./lessons/security/l47-autenticazione-password.md",
+  "./lessons/systems-cloud/l51-docker.md",
+  "./lessons/systems-cloud/l52-reti-aziendali-cloud-remoto.md",
   "./lessons/windows-linux/l01-laboratorio-vm.md",
   "./lessons/windows-linux/l02-terminale.md",
   "./lessons/windows-linux/l05-file-testo-pipe.md",
@@ -84,6 +95,9 @@ const PRECACHE = [
   "./lessons/windows-linux/l31-windows-server.md",
   "./lessons/windows-linux/l32-active-directory.md",
   "./lessons/windows-linux/l33-microsoft-365-entra-id.md",
+  "./lessons/windows-linux/l40-systemd-log.md",
+  "./lessons/windows-linux/l41-rete-linux-server.md",
+  "./lessons/windows-linux/l42-ubuntu-server.md",
   "./assets/icons/favicon.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
